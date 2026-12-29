@@ -1,10 +1,11 @@
-import { Fragment } from 'react'
 import { ButtonLink } from '@/components/ui/Button'
+import { HandTitle } from '@/components/ui/HandTitle'
 import { Heading } from '@/components/ui/Heading'
 import { MediaSlot } from '@/components/ui/MediaSlot'
 import { Reveal } from '@/components/ui/Reveal'
 import { spaces } from '@/data/spaces'
 import { useAnimation } from '@/hooks/useAnimation'
+import { cn } from '@/lib/cn'
 import { gsap } from '@/lib/gsap'
 
 /** La imagen empieza chica y crece con el scroll hasta ocupar toda la pantalla. */
@@ -20,32 +21,19 @@ function growMedia(element: HTMLElement) {
   )
 }
 
-/** Mientras un espacio tapa al anterior, el de atrás se achica y se oscurece. */
-function stackPanels(container: HTMLElement) {
-  const panels = gsap.utils.toArray<HTMLElement>('[data-panel]', container)
-  panels.slice(0, -1).forEach((panel, index) => {
-    gsap.to(panel.firstElementChild, {
-      scale: 0.92,
-      opacity: 0.35,
-      ease: 'none',
-      scrollTrigger: { trigger: panels[index + 1], start: 'top bottom', end: 'top top', scrub: true },
-    })
-  })
-}
-
-/** Vista general del complejo y, debajo, cada espacio a pantalla completa. */
+/** Vista general del complejo y, debajo, cada espacio con su foto y su texto al lado. */
 export function ComplexSpaces() {
   const mediaRef = useAnimation<HTMLDivElement>(growMedia)
-  const panelsRef = useAnimation<HTMLDivElement>(stackPanels)
 
   return (
-    <>
-      <section className="pb-section">
-        <div ref={mediaRef} className="h-svh">
-          <MediaSlot tone="stone" className="h-full" />
-        </div>
-        <div className="mx-auto mt-12 flex max-w-[106rem] flex-col gap-8 px-gutter lg:mt-20 lg:flex-row lg:items-end lg:justify-between">
-          <Heading>
+    <section className="pb-section">
+      <div ref={mediaRef} className="h-svh">
+        <MediaSlot tone="stone" className="h-full" />
+      </div>
+
+      <div className="mx-auto max-w-[106rem] px-gutter">
+        <div className="mt-12 flex flex-col gap-8 lg:mt-20 lg:flex-row lg:items-end lg:justify-between">
+          <Heading eyebrow="Para compartir">
             Un lugar para <em>quedarse</em>
           </Heading>
           <Reveal className="self-start lg:self-auto">
@@ -54,31 +42,26 @@ export function ComplexSpaces() {
             </ButtonLink>
           </Reveal>
         </div>
-      </section>
 
-      {/* Cada espacio queda fijo y el siguiente lo cubre al bajar. */}
-      <div ref={panelsRef}>
-        {spaces.map(({ id, title, text, tone, src }) => (
-          <Fragment key={id}>
-            <section data-panel className="sticky top-0 h-svh overflow-hidden bg-espresso text-cream">
-              <div className="relative flex h-full items-center justify-center px-gutter pt-header pb-14 text-center lg:pb-0">
-                <MediaSlot tone={tone} src={src} alt="" className="absolute inset-0 h-full" />
-                <div className="absolute inset-0 bg-espresso/40" />
-                <div className="relative">
-                  <Heading size="display" align="center">
-                    {title}
-                  </Heading>
-                  <Reveal className="mx-auto mt-6 max-w-md">
+        <div className="mt-16 grid gap-20 lg:mt-28 lg:gap-32">
+          {spaces.map(({ id, title, text, tone, src }, index) => {
+            const mirrored = index % 2 === 1
+            return (
+              <article key={id} className="grid items-center gap-8 lg:grid-cols-12 lg:gap-x-10">
+                <Reveal className={cn('lg:col-span-7', mirrored && 'lg:order-2 lg:col-start-6')}>
+                  <MediaSlot tone={tone} src={src} alt={title} className="aspect-[4/3]" />
+                </Reveal>
+                <div className={cn('lg:col-span-4', mirrored ? 'lg:col-start-1' : 'lg:col-start-9')}>
+                  <HandTitle>{title}</HandTitle>
+                  <Reveal className="mt-5 max-w-sm lg:mt-7">
                     <p className="text-lg lg:text-xl">{text}</p>
                   </Reveal>
                 </div>
-              </div>
-            </section>
-            {/* Pausa: el espacio queda quieto en pantalla antes de que llegue el siguiente. */}
-            <div aria-hidden className="h-[75svh]" />
-          </Fragment>
-        ))}
+              </article>
+            )
+          })}
+        </div>
       </div>
-    </>
+    </section>
   )
 }

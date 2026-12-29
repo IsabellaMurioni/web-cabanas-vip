@@ -20,7 +20,7 @@ export function WayToTheSea() {
             >
               {blockStops.length}
             </span>
-            <span className="text-lead">cuadras</span>
+            <span className="font-hand text-3xl lg:text-4xl">cuadras</span>
           </p>
           <p className="mt-6">1,2 km, unos 15 minutos a pie</p>
           <ButtonLink to={site.mapsUrl} variant="outline" arrow className="mt-6 bg-white">

@@ -132,7 +132,7 @@ export function RouteMap({ className, children }: { className?: string; children
               </g>
             ))}
             <g transform="translate(655 240)" className="hidden lg:block">
-              <text textAnchor="middle" className="fill-brown font-serif text-[38px] italic">
+              <text textAnchor="middle" className="fill-brown font-hand text-[32px]">
                 Mar Argentino
               </text>
             </g>
@@ -170,7 +170,7 @@ export function RouteMap({ className, children }: { className?: string; children
               <g data-beach>
                 <circle r={30} className="fill-terracotta stroke-white" strokeWidth={4} />
                 <Waves x={-15} y={-15} width={30} height={30} strokeWidth={1.5} className="text-white" />
-                <text y={64} textAnchor="middle" className="fill-espresso font-serif text-[30px] italic">
+                <text y={64} textAnchor="middle" className="fill-espresso font-hand text-[25px]">
                   La playa
                 </text>
               </g>

@@ -15,6 +15,7 @@ export default function HomePage() {
     <>
       <PageHero
         size="full"
+        eyebrow="Santa Clara del Mar"
         title={
           <>
             Cabañas Vip,

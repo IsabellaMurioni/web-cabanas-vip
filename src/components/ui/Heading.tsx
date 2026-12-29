@@ -2,6 +2,7 @@ import type { ReactNode } from 'react'
 import { useAnimation } from '@/hooks/useAnimation'
 import { cn } from '@/lib/cn'
 import { gsap, SplitText } from '@/lib/gsap'
+import { handwrite } from '@/lib/handwrite'
 
 interface HeadingProps {
   /** Texto manuscrito que va arriba del título. */
@@ -35,7 +36,7 @@ function animateHeading(root: HTMLElement) {
       gsap.set(root, { autoAlpha: 1 })
       const timeline = gsap.timeline({ scrollTrigger, onComplete: () => split.revert() })
       const eyebrow = root.querySelector('[data-eyebrow]')
-      if (eyebrow) timeline.from(eyebrow, { opacity: 0, y: 12, duration: 1, ease: 'expo.out' }, 0)
+      if (eyebrow) timeline.add(handwrite(eyebrow), 0)
 
       return timeline.from(
         byLine ? split.lines : split.chars,
@@ -59,9 +60,9 @@ export function Heading({
   const ref = useAnimation<HTMLDivElement>(animateHeading)
 
   return (
-    <div ref={ref} className={cn(align === 'center' && 'text-center', className)}>
+    <div ref={ref} className={cn(align === 'center' && 'text-center [&>[data-eyebrow]]:mx-auto', className)}>
       {eyebrow && (
-        <p data-eyebrow className="mb-5 font-hand text-lg leading-none sm:text-xl">
+        <p data-eyebrow className="mb-6 w-fit font-hand text-xl leading-none sm:text-2xl">
           {eyebrow}
         </p>
       )}
