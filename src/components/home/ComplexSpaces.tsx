@@ -1,3 +1,4 @@
+import { Fragment } from 'react'
 import { ButtonLink } from '@/components/ui/Button'
 import { Heading } from '@/components/ui/Heading'
 import { MediaSlot } from '@/components/ui/MediaSlot'
@@ -22,12 +23,12 @@ function growMedia(element: HTMLElement) {
 /** Mientras un espacio tapa al anterior, el de atrás se achica y se oscurece. */
 function stackPanels(container: HTMLElement) {
   const panels = gsap.utils.toArray<HTMLElement>('[data-panel]', container)
-  panels.slice(0, -1).forEach((panel) => {
+  panels.slice(0, -1).forEach((panel, index) => {
     gsap.to(panel.firstElementChild, {
       scale: 0.92,
       opacity: 0.35,
       ease: 'none',
-      scrollTrigger: { trigger: panel, start: 'top top', end: '+=100%', scrub: true },
+      scrollTrigger: { trigger: panels[index + 1], start: 'top bottom', end: 'top top', scrub: true },
     })
   })
 }
@@ -58,18 +59,24 @@ export function ComplexSpaces() {
       {/* Cada espacio queda fijo y el siguiente lo cubre al bajar. */}
       <div ref={panelsRef}>
         {spaces.map(({ id, title, text, tone, src }) => (
-          <section key={id} data-panel className="sticky top-0 h-svh overflow-hidden bg-espresso text-cream">
-            <div className="relative flex h-full items-end px-gutter pb-24 lg:pb-14">
-              <MediaSlot tone={tone} src={src} alt="" className="absolute inset-0 h-full" />
-              <div className="absolute inset-0 bg-linear-to-t from-espresso/80 via-espresso/25 to-transparent" />
-              <div className="relative flex w-full flex-col gap-4 lg:flex-row lg:items-end lg:justify-between lg:gap-16">
-                <Heading size="display">{title}</Heading>
-                <Reveal className="max-w-sm lg:pb-3">
-                  <p>{text}</p>
-                </Reveal>
+          <Fragment key={id}>
+            <section data-panel className="sticky top-0 h-svh overflow-hidden bg-espresso text-cream">
+              <div className="relative flex h-full items-center justify-center px-gutter pt-header pb-14 text-center lg:pb-0">
+                <MediaSlot tone={tone} src={src} alt="" className="absolute inset-0 h-full" />
+                <div className="absolute inset-0 bg-espresso/40" />
+                <div className="relative">
+                  <Heading size="display" align="center">
+                    {title}
+                  </Heading>
+                  <Reveal className="mx-auto mt-6 max-w-md">
+                    <p className="text-lg lg:text-xl">{text}</p>
+                  </Reveal>
+                </div>
               </div>
-            </div>
-          </section>
+            </section>
+            {/* Pausa: el espacio queda quieto en pantalla antes de que llegue el siguiente. */}
+            <div aria-hidden className="h-[75svh]" />
+          </Fragment>
         ))}
       </div>
     </>

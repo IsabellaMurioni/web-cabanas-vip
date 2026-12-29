@@ -38,7 +38,7 @@ export default function StyleGuidePage() {
 
       <Section tone="sand">
         <div className="space-y-12">
-          <Heading size="display">Santa Clara, <em>a pasos</em> del mar</Heading>
+          <Heading size="display">Cabañas Vip, <em>a pasos</em> del mar</Heading>
           <Heading eyebrow="Texto manuscrito">¿Cuántos <em>son</em>?</Heading>
           <Heading size="lead" className="max-w-3xl">
             Cabañas independientes, con cocina equipada, pileta y quincho para compartir.

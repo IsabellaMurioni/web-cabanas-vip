@@ -15,6 +15,11 @@
   --color-terracotta: #8f4a32;
   --color-rose: #b98c82;
 
+  /* Solo para el mapa */
+  --color-sea: #bfd3d2;
+  --color-shore: #ecd6ae;
+  --color-leaf: #dfe3cf;
+
   /* Tipografías */
   --font-serif: 'Newsreader Variable', Georgia, serif;
   --font-sans: 'Inter Tight Variable', Helvetica, Arial, sans-serif;

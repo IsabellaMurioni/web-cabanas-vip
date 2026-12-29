@@ -1,4 +1,5 @@
 import { ComplexSpaces } from '@/components/home/ComplexSpaces'
+import { WayToTheSea } from '@/components/home/WayToTheSea'
 import { PageHero } from '@/components/layout/PageHero'
 import { ButtonLink } from '@/components/ui/Button'
 import { Heading } from '@/components/ui/Heading'
@@ -16,7 +17,7 @@ export default function HomePage() {
         size="full"
         title={
           <>
-            Santa Clara,
+            Cabañas Vip,
             <br />
             <em>a pasos</em> del mar
           </>
@@ -36,6 +37,7 @@ export default function HomePage() {
         </Reveal>
       </Section>
       <ComplexSpaces />
+      <WayToTheSea />
     </>
   )
 }

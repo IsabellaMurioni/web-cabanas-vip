@@ -10,7 +10,7 @@ const linkClass = 'inline-block py-1.5 underline-offset-4 hover:underline'
 function Column({ title, children }: { title: string; children: ReactNode }) {
   return (
     <div>
-      <h2 className="border-b border-cream pb-4 text-[1.875rem] leading-none font-normal tracking-normal uppercase">
+      <h2 className="border-b border-cream pb-4 text-[1.875rem] leading-none font-normal tracking-normal">
         {title}
       </h2>
       <ul className="mt-5 space-y-1 text-lg">{children}</ul>
