@@ -93,17 +93,8 @@ export function Header() {
             <span className="h-px w-6 bg-current" />
           </button>
 
-          <Link to="/" aria-label="Ir al inicio" className="grid *:col-start-1 *:row-start-1">
-            {(['cream', 'brown'] as const).map((tone) => (
-              <Logo
-                key={tone}
-                tone={tone}
-                className={cn(
-                  'h-14 transition-opacity duration-200 lg:h-16',
-                  (tone === 'brown') === solid ? 'opacity-100' : 'opacity-0',
-                )}
-              />
-            ))}
+          <Link to="/" aria-label="Ir al inicio">
+            <Logo className="h-14 lg:h-16" />
           </Link>
 
           <div className="hidden justify-self-end lg:block">

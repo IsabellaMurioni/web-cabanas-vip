@@ -1,16 +1,15 @@
-import logoBrown from '@/assets/logo/logo-marron.png'
-import logoCream from '@/assets/logo/logo-crema.png'
+import logoUrl from '@/assets/logo/logo.svg'
 import { site } from '@/data/site'
 import { cn } from '@/lib/cn'
 
-export function Logo({ tone, className }: { tone: 'brown' | 'cream'; className?: string }) {
+/** Único logo del sitio. Toma el color del texto para leerse sobre fondos claros y oscuros. */
+export function Logo({ className }: { className?: string }) {
   return (
-    <img
-      src={tone === 'cream' ? logoCream : logoBrown}
-      alt={site.name}
-      width={480}
-      height={387}
-      className={cn('w-auto', className)}
+    <span
+      role="img"
+      aria-label={site.name}
+      style={{ mask: `url("${logoUrl}") center / contain no-repeat` }}
+      className={cn('block aspect-[1874/1372] bg-current', className)}
     />
   )
 }

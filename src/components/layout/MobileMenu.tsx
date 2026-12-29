@@ -39,7 +39,7 @@ export function MobileMenu({ open, onClose }: MobileMenuProps) {
           >
             <X aria-hidden strokeWidth={1.25} />
           </button>
-          <Logo tone="cream" className="h-14" />
+          <Logo className="h-14" />
         </div>
 
         <nav aria-label="Menú" className="my-auto flex flex-col items-start gap-5 py-8">
