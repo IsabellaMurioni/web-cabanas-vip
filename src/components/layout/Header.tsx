@@ -3,6 +3,7 @@ import { useCallback, useState } from 'react'
 import { Link, NavLink } from 'react-router'
 import { ButtonLink } from '@/components/ui/Button'
 import { navItems } from '@/data/site'
+import { useDarkBackground } from '@/hooks/useDarkBackground'
 import { useScrolled } from '@/hooks/useScrolled'
 import { cn } from '@/lib/cn'
 import { Logo } from './Logo'
@@ -15,9 +16,10 @@ const subItems = navItems.find((item) => item.children)?.children ?? []
 const linkClass =
   'relative py-2 text-lg after:absolute after:inset-x-0 after:bottom-1 after:h-px after:origin-left after:scale-x-0 after:bg-current after:transition-transform after:duration-500 after:ease-soft hover:after:scale-x-100 aria-[current=page]:after:scale-x-100'
 
-/** Transparente sobre la portada; crema al bajar o al desplegar las cabañas. */
+/** Transparente al inicio de la página; después, clara u oscura según el fondo que tenga detrás. */
 export function Header() {
   const scrolled = useScrolled()
+  const dark = useDarkBackground()
   const [menuOpen, setMenuOpen] = useState(false)
   const [subOpen, setSubOpen] = useState(false)
   const closeMenu = useCallback(() => setMenuOpen(false), [])
@@ -30,15 +32,16 @@ export function Header() {
       onKeyDown={(event) => event.key === 'Escape' && closeSub()}
       onBlur={(event) => !event.currentTarget.contains(event.relatedTarget) && closeSub()}
       className={cn(
-        'fixed inset-x-0 top-0 z-40 border-b transition-colors duration-150',
-        solid ? 'border-brown/15 text-brown' : 'border-cream/20 text-cream',
+        'fixed inset-x-0 top-0 z-40 border-b transition-colors duration-500',
+        dark ? 'border-cream/20 text-cream' : 'border-brown/15 text-brown',
       )}
     >
       {/* El fondo baja como una cortina y crece junto con la barra. */}
       <div
         aria-hidden
         className={cn(
-          'absolute inset-0 -z-10 origin-top bg-cream transition-transform duration-500 ease-soft',
+          'absolute inset-0 -z-10 origin-top transition-[scale,background-color] duration-500 ease-soft',
+          dark ? 'bg-espresso' : 'bg-cream',
           solid ? 'scale-y-100' : 'scale-y-0',
         )}
       />
@@ -98,7 +101,7 @@ export function Header() {
           </Link>
 
           <div className="hidden justify-self-end lg:block">
-            <ButtonLink to="/reserva" variant={solid ? 'solid' : 'light'} className="px-7 text-lg!">
+            <ButtonLink to="/reserva" variant={dark ? 'light' : 'solid'} className="px-7 text-lg!">
               Reservar
             </ButtonLink>
           </div>

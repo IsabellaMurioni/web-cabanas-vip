@@ -42,7 +42,10 @@ const iconProps = { 'aria-hidden': true, className: 'size-3.5', strokeWidth: 1.5
 
 export function Footer() {
   return (
-    <footer className="bg-espresso px-gutter pt-16 pb-24 text-cream lg:px-[clamp(3rem,5.5vw,7rem)] lg:pt-20 lg:pb-8">
+    <footer
+      data-dark
+      className="bg-espresso px-gutter pt-16 pb-24 text-cream lg:px-[clamp(3rem,5.5vw,7rem)] lg:pt-20 lg:pb-8"
+    >
       <div className="mx-auto max-w-[100rem]">
         <Logo className="mx-auto h-20 lg:h-24" />
 

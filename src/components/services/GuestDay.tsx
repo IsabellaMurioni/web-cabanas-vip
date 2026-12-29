@@ -92,23 +92,21 @@ function Afternoon({ moment, dark }: LayoutProps) {
   )
 }
 
-/** Foto alta que llega hasta el borde de la pantalla y el texto a la derecha. */
+/** Todo centrado: el título, la foto enmarcada por el fondo oscuro y los servicios debajo. */
 function Night({ moment, dark }: LayoutProps) {
   return (
-    <div className="grid gap-12 lg:grid-cols-2 lg:gap-20">
-      <Reveal className="-mx-gutter lg:mr-0">
+    <div className="mx-auto max-w-5xl">
+      <div className="flex flex-col items-center text-center">
+        <Intro moment={moment} dark={dark} />
+      </div>
+      <Reveal className="mt-10 lg:mt-14">
         <Photo
           moment={moment}
           tone="terracotta"
-          className="aspect-[4/5] sm:aspect-[4/3] lg:aspect-auto lg:h-[min(85svh,56rem)]"
+          className="aspect-[4/3] lg:aspect-auto lg:h-[min(56svh,38rem)]"
         />
       </Reveal>
-      <div className="flex flex-col justify-center gap-12 lg:max-w-md">
-        <div>
-          <Intro moment={moment} dark={dark} />
-        </div>
-        <ServiceList moment={moment} />
-      </div>
+      <ServiceList moment={moment} className="mt-10 sm:grid-cols-2 lg:mt-14 lg:gap-x-10" />
     </div>
   )
 }
@@ -118,14 +116,19 @@ const layouts = { manana: Morning, tarde: Afternoon, noche: Night }
 /** Los servicios, contados de la mañana a la noche. El fondo acompaña la luz del día. */
 export function GuestDay() {
   const [ref, active] = useActiveSection<HTMLDivElement>('manana')
+  const dark = active === 'noche'
 
   return (
-    <div ref={ref} className={cn('transition-colors duration-1000', backgrounds[active])}>
+    <div
+      ref={ref}
+      data-dark={dark || undefined}
+      className={cn('transition-colors duration-1000', backgrounds[active])}
+    >
       {dayMoments.map((moment) => {
         const Layout = layouts[moment.id]
         return (
           <section key={moment.id} data-section={moment.id} className="px-gutter py-section">
-            <Layout moment={moment} dark={active === 'noche'} />
+            <Layout moment={moment} dark={dark} />
           </section>
         )
       })}

@@ -31,7 +31,7 @@ export function Layout() {
       <main id="contenido">
         <Fragment key={pathname}>
           <ScrollReset />
-          <Suspense fallback={<div className="min-h-svh bg-brown" />}>
+          <Suspense fallback={<div data-dark className="min-h-svh bg-brown" />}>
             <Outlet />
           </Suspense>
         </Fragment>

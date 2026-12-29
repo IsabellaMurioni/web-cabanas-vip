@@ -34,6 +34,7 @@ export function PageHero({ eyebrow, title, size = 'short', children }: PageHeroP
   return (
     <section
       ref={ref}
+      data-dark
       className={cn(
         'relative flex items-end overflow-hidden px-gutter pt-32 pb-24 text-cream lg:pb-14',
         size === 'full' ? 'min-h-svh' : 'min-h-[65svh]',

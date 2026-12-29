@@ -16,7 +16,7 @@ interface SectionProps {
 
 export function Section({ tone = 'cream', id, className, children }: SectionProps) {
   return (
-    <section id={id} className={cn('px-gutter py-section', tones[tone], className)}>
+    <section id={id} data-dark={tone === 'dark' || undefined} className={cn('px-gutter py-section', tones[tone], className)}>
       <div className="mx-auto max-w-[100rem]">{children}</div>
     </section>
   )
