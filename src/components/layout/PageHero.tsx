@@ -6,7 +6,7 @@ import { cn } from '@/lib/cn'
 interface PageHeroProps {
   eyebrow?: string
   title: ReactNode
-  /** `full` ocupa toda la pantalla (inicio); `short` es para páginas internas. */
+  /** `full` ocupa toda la pantalla (inicio y cada cabaña); `short`, el resto. */
   size?: 'full' | 'short'
   children?: ReactNode
 }

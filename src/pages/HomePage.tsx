@@ -1,3 +1,4 @@
+import { ComplexSpaces } from '@/components/home/ComplexSpaces'
 import { PageHero } from '@/components/layout/PageHero'
 import { ButtonLink } from '@/components/ui/Button'
 import { Heading } from '@/components/ui/Heading'
@@ -31,6 +32,7 @@ export default function HomePage() {
           Ver las cabañas
         </ButtonLink>
       </Section>
+      <ComplexSpaces />
     </>
   )
 }

@@ -1,9 +1,9 @@
 import { X } from 'lucide-react'
 import { useEffect, useRef } from 'react'
-import { NavLink } from 'react-router'
+import { Link, NavLink } from 'react-router'
 import { ButtonLink } from '@/components/ui/Button'
 import { navItems, site, whatsappUrl } from '@/data/site'
-import { lockScroll, unlockScroll } from '@/lib/smoothScroll'
+import { useModal } from '@/hooks/useModal'
 import { Logo } from './Logo'
 
 interface MobileMenuProps {
@@ -11,27 +11,16 @@ interface MobileMenuProps {
   onClose: () => void
 }
 
-/** <dialog> nativo: atrapa el foco y cierra con Escape sin código extra. */
 export function MobileMenu({ open, onClose }: MobileMenuProps) {
   const ref = useRef<HTMLDialogElement>(null)
+  useModal(ref, open)
 
+  // Si se agranda la ventana, el menú de escritorio toma su lugar.
   useEffect(() => {
-    const dialog = ref.current
-    if (!open || !dialog) return
-
-    dialog.showModal()
-    lockScroll()
-
-    // Si se agranda la ventana, el menú de escritorio toma su lugar.
     const desktop = window.matchMedia('(min-width: 64rem)')
     desktop.addEventListener('change', onClose)
-
-    return () => {
-      desktop.removeEventListener('change', onClose)
-      dialog.close()
-      unlockScroll()
-    }
-  }, [open, onClose])
+    return () => desktop.removeEventListener('change', onClose)
+  }, [onClose])
 
   return (
     <dialog
@@ -53,17 +42,29 @@ export function MobileMenu({ open, onClose }: MobileMenuProps) {
           <Logo tone="cream" className="h-14" />
         </div>
 
-        <nav aria-label="Menú" className="my-auto flex flex-col items-start gap-5 py-10">
-          {navItems.map(({ label, to }) => (
-            <NavLink
-              key={to}
-              to={to}
-              end
-              onClick={onClose}
-              className="font-serif text-title font-light tracking-[-0.025em] aria-[current=page]:italic"
-            >
-              {label}
-            </NavLink>
+        <nav aria-label="Menú" className="my-auto flex flex-col items-start gap-5 py-8">
+          {navItems.map(({ label, to, children }) => (
+            <div key={to}>
+              <NavLink
+                to={to}
+                end
+                onClick={onClose}
+                className="font-serif text-title font-light tracking-[-0.025em] aria-[current=page]:italic"
+              >
+                {label}
+              </NavLink>
+              {children && (
+                <ul className="mt-3 border-l border-cream/25 pl-5">
+                  {children.map((child) => (
+                    <li key={child.to}>
+                      <Link to={child.to} onClick={onClose} className="block py-2 text-cream/85">
+                        {child.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
           ))}
         </nav>
 

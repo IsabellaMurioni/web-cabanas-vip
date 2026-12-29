@@ -11,9 +11,14 @@ export default function CabinsPage() {
     <>
       <PageHero eyebrow="De 2 a 7 personas" title={<>Encontrá <em>tu</em> cabaña</>} />
       <Section>
-        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+        {/* Flex y no grid: así la última fila queda centrada. */}
+        <div className="flex flex-wrap justify-center gap-4">
           {cabins.map((cabin) => (
-            <CabinCard key={cabin.slug} cabin={cabin} />
+            <CabinCard
+              key={cabin.slug}
+              cabin={cabin}
+              className="w-full sm:w-[calc((100%-1rem)/2)] xl:w-[calc((100%-2rem)/3)]"
+            />
           ))}
         </div>
       </Section>

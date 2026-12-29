@@ -1,9 +1,8 @@
+import { BookingForm } from '@/components/booking/BookingForm'
 import { PageHero } from '@/components/layout/PageHero'
-import { ButtonLink } from '@/components/ui/Button'
 import { Heading } from '@/components/ui/Heading'
 import { Section } from '@/components/ui/Section'
 import { bookingPolicies } from '@/data/booking'
-import { whatsappUrl } from '@/data/site'
 import { usePageMeta } from '@/hooks/usePageMeta'
 
 export default function BookingPage() {
@@ -13,18 +12,21 @@ export default function BookingPage() {
     <>
       <PageHero eyebrow="Reservas" title={<>Reservá <em>tu</em> lugar</>} />
       <Section>
-        <div className="grid gap-12 lg:grid-cols-2">
+        <div className="grid gap-16 lg:grid-cols-2 lg:gap-24">
           <div>
-            <Heading size="lead">Escribinos con tus fechas y cuántos son.</Heading>
-            <ButtonLink to={whatsappUrl()} arrow className="mt-10">
-              Consultar por WhatsApp
-            </ButtonLink>
+            <Heading size="lead" className="mb-10">
+              Escribinos con tus fechas y cuántos son.
+            </Heading>
+            <BookingForm />
           </div>
           <dl>
-            {bookingPolicies.map(({ question, answer }) => (
-              <div key={question} className="border-t border-brown/20 py-5">
-                <dt className="text-espresso">{question}</dt>
-                <dd className="mt-1">{answer}</dd>
+            {bookingPolicies.map(({ icon: Icon, title, text }) => (
+              <div key={title} className="border-t border-brown/20 py-5">
+                <dt className="flex items-center gap-3 text-espresso">
+                  <Icon aria-hidden className="size-[1.125rem] shrink-0 text-terracotta" strokeWidth={1.5} />
+                  {title}
+                </dt>
+                <dd className="mt-1">{text}</dd>
               </div>
             ))}
           </dl>

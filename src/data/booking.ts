@@ -1,11 +1,12 @@
-import type { FaqItem } from '@/types'
+import { Banknote, CalendarX2, Clock, Moon, ReceiptText } from 'lucide-react'
+import type { BookingPolicy, FaqItem } from '@/types'
 
-export const bookingPolicies: FaqItem[] = [
-  { question: 'Ingreso y salida', answer: 'Ingreso desde las 16:00 h. Salida hasta las 09:00 h, sin excepción en temporada alta. El resto del año, consultanos.' },
-  { question: 'Seña', answer: 'Se abona el 30% del total por transferencia bancaria para confirmar la reserva.' },
-  { question: 'Saldo', answer: 'El 70% restante se abona al ingresar, en efectivo. Consultanos por otros medios de pago.' },
-  { question: 'Cancelación', answer: 'La seña no es reembolsable. Podés cambiar la fecha con un mes de anticipación, según disponibilidad. Si cancelás, el valor de la seña queda para una futura estadía.' },
-  { question: 'Estadía mínima', answer: 'En verano, 7 noches (consultanos por otras opciones). En temporada baja y media, 2 noches.' },
+export const bookingPolicies: BookingPolicy[] = [
+  { icon: Clock, title: 'Ingreso y salida', text: 'Ingreso desde las 16:00 h. Salida hasta las 09:00 h, sin excepción en temporada alta. El resto del año, consultanos.' },
+  { icon: ReceiptText, title: 'Seña', text: 'Se abona el 30% del total por transferencia bancaria para confirmar la reserva.' },
+  { icon: Banknote, title: 'Saldo', text: 'El 70% restante se abona al ingresar, en efectivo. Consultanos por otros medios de pago.' },
+  { icon: CalendarX2, title: 'Cancelación', text: 'La seña no es reembolsable. Podés cambiar la fecha con un mes de anticipación, según disponibilidad. Si cancelás, el valor de la seña queda para una futura estadía.' },
+  { icon: Moon, title: 'Estadía mínima', text: 'En verano, 7 noches (consultanos por otras opciones). En temporada baja y media, 2 noches.' },
 ]
 
 export const faqs: FaqItem[] = [

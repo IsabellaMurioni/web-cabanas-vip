@@ -33,7 +33,7 @@
   /* Espacios */
   --spacing-gutter: clamp(1.25rem, 0.8rem + 1.9vw, 2.75rem);
   --spacing-section: clamp(5rem, 3.4rem + 6.6vw, 10rem);
-  --spacing-header: 4.75rem;
+  --spacing-header: 5.25rem;
 
   --ease-soft: cubic-bezier(0.16, 1, 0.3, 1);
 }

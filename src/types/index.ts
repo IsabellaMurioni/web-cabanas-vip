@@ -1,3 +1,11 @@
+import type { LucideIcon } from 'lucide-react'
+
+/** Sin `src` se muestra un color liso en su lugar. */
+export interface Photo {
+  label: string
+  src?: string
+}
+
 export interface Cabin {
   slug: string
   /** Nombre visible. Se reemplaza por el nombre propio cuando esté confirmado. */
@@ -10,6 +18,7 @@ export interface Cabin {
   beds: { double: number; single: number }
   bathrooms: number
   summary: string
+  photos: Photo[]
 }
 
 export interface Service {
@@ -23,7 +32,14 @@ export interface FaqItem {
   answer: string
 }
 
+export interface BookingPolicy {
+  icon: LucideIcon
+  title: string
+  text: string
+}
+
 export interface NavItem {
   label: string
   to: string
+  children?: NavItem[]
 }

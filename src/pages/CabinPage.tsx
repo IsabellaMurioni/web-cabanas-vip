@@ -1,6 +1,7 @@
 import { useParams } from 'react-router'
 import { PageHero } from '@/components/layout/PageHero'
 import { ButtonLink } from '@/components/ui/Button'
+import { Gallery } from '@/components/ui/Gallery'
 import { Heading } from '@/components/ui/Heading'
 import { Section } from '@/components/ui/Section'
 import { cabins } from '@/data/cabins'
@@ -21,12 +22,12 @@ function CabinDetail({ cabin }: { cabin: Cabin }) {
 
   return (
     <>
-      <PageHero eyebrow={cabin.kind === 'casa' ? 'Casa individual' : 'Cabaña'} title={cabin.name} />
+      <PageHero size="full" eyebrow={cabin.kind === 'casa' ? 'Casa individual' : 'Cabaña'} title={cabin.name} />
       <Section>
         <div className="grid gap-12 lg:grid-cols-2">
           <div>
             <Heading size="lead">{cabin.summary}</Heading>
-            <ButtonLink to="/reserva" arrow className="mt-10">
+            <ButtonLink to={`/reserva?cabana=${cabin.slug}`} arrow className="mt-10">
               Consultar disponibilidad
             </ButtonLink>
           </div>
@@ -40,6 +41,7 @@ function CabinDetail({ cabin }: { cabin: Cabin }) {
           </dl>
         </div>
       </Section>
+      <Gallery key={cabin.slug} photos={cabin.photos} />
     </>
   )
 }

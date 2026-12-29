@@ -28,8 +28,10 @@ Abre en http://localhost:5173. La guía visual está en http://localhost:5173/es
 src/
 ├── assets/       Logo e imágenes (`anterior/` guarda las fotos de la web vieja, sin uso)
 ├── components/
+│   ├── booking/  Formulario de reserva
+│   ├── home/     Secciones del inicio
 │   ├── layout/   Menú, pie de página, portada de página
-│   └── ui/       Botones, títulos, tarjetas, formularios
+│   └── ui/       Botones, títulos, tarjetas, galería, formularios
 ├── data/         Textos y datos: cabañas, servicios, reservas, contacto
 ├── hooks/        Lógica reutilizable de React
 ├── lib/          Funciones auxiliares y scroll suave

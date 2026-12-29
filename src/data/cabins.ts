@@ -1,6 +1,15 @@
-import type { Cabin } from '@/types'
+import type { Cabin, Photo } from '@/types'
 
-/** 14 cabañas en el complejo + Casa Jamaica. */
+/** Lugares de la galería, a la espera de las fotos de cada cabaña. */
+const pendingPhotos: Photo[] = [
+  { label: 'Dormitorio' },
+  { label: 'Comedor' },
+  { label: 'Cocina' },
+  { label: 'Baño' },
+  { label: 'Exterior' },
+]
+
+/** 14 cabañas + Casa Jamaica. */
 export const TOTAL_UNITS = 15
 
 export const cabins: Cabin[] = [
@@ -13,6 +22,7 @@ export const cabins: Cabin[] = [
     beds: { double: 1, single: 0 },
     bathrooms: 1,
     summary: 'Dúplex con cocina equipada, comedor y dormitorio matrimonial en planta alta.',
+    photos: pendingPhotos,
   },
   {
     slug: 'para-3',
@@ -24,6 +34,7 @@ export const cabins: Cabin[] = [
     beds: { double: 1, single: 1 },
     bathrooms: 1,
     summary: 'Dúplex con una cama individual en planta baja y dormitorio matrimonial en planta alta.',
+    photos: pendingPhotos,
   },
   {
     slug: 'para-4',
@@ -35,6 +46,7 @@ export const cabins: Cabin[] = [
     beds: { double: 1, single: 2 },
     bathrooms: 1,
     summary: 'Dúplex con dos camas individuales en planta baja y dormitorio matrimonial en planta alta.',
+    photos: pendingPhotos,
   },
   {
     slug: 'para-6-7',
@@ -46,6 +58,7 @@ export const cabins: Cabin[] = [
     beds: { double: 1, single: 5 },
     bathrooms: 1,
     summary: 'La más amplia del complejo: dúplex con dos dormitorios en planta alta.',
+    photos: pendingPhotos,
   },
   {
     slug: 'casa-jamaica',
@@ -56,6 +69,7 @@ export const cabins: Cabin[] = [
     beds: { double: 1, single: 3 },
     bathrooms: 1,
     summary:
-      'Casa individual, aparte del complejo principal, con acceso a la pileta y a todas las instalaciones.',
+      'Casa individual del complejo, con acceso a la pileta y a todas las instalaciones.',
+    photos: pendingPhotos,
   },
 ]
