@@ -3,13 +3,15 @@ import { cn } from '@/lib/cn'
 import type { Media } from '@/types'
 
 const tones = {
-  stone: 'bg-stone',
-  rose: 'bg-rose',
-  terracotta: 'bg-terracotta',
+  peach: 'bg-peach',
+  caramel: 'bg-caramel',
+  aqua: 'bg-aqua-light',
   brown: 'bg-brown',
 }
 
 export type MediaTone = keyof typeof tones
+
+const PHONE = '(max-width: 47.99rem) and (orientation: portrait)'
 
 interface MediaSlotProps {
   /** Color que se ve mientras carga, o en lugar de la foto si todavía no hay. */
@@ -40,15 +42,15 @@ function AmbientVideo({ media, className }: { media: Media; className: string })
       style={{ objectPosition: media.position }}
       className={className}
     >
-      {media.video?.large && <source src={media.video.large} type="video/mp4" media="(min-width: 1024px)" />}
-      <source src={media.video?.small} type="video/mp4" />
+      <source src={media.video?.phone} type="video/mp4" media={PHONE} />
+      <source src={media.video?.desktop} type="video/mp4" />
     </video>
   )
 }
 
 /** Foto o video del sitio. Mientras no tenga contenido, ocupa su lugar con un color liso. */
 export function MediaSlot({
-  tone = 'stone',
+  tone = 'peach',
   media,
   fit = 'cover',
   sizes = '100vw',

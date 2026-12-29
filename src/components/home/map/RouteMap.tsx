@@ -96,15 +96,15 @@ export function RouteMap({ className, children }: { className?: string; children
           <defs>
             {/* Arena: puntitos sobre el color base. */}
             <pattern id="sand" width="14" height="14" patternUnits="userSpaceOnUse">
-              <circle cx="3" cy="4" r="1.1" className="fill-terracotta/45" />
-              <circle cx="10" cy="10" r="0.9" className="fill-terracotta/30" />
+              <circle cx="3" cy="4" r="1.1" className="fill-caramel" />
+              <circle cx="10" cy="10" r="0.9" className="fill-caramel/70" />
             </pattern>
           </defs>
 
-          <path d={blocks} fillRule="evenodd" className="fill-cream" />
+          <path d={blocks} fillRule="evenodd" className="fill-peach-light" />
           <path d={parks} fillRule="evenodd" className="fill-leaf" />
-          <path d={streams} fill="none" strokeWidth={6} strokeLinecap="round" className="stroke-sea" />
-          <path d={sea} className="fill-sea" />
+          <path d={streams} fill="none" strokeWidth={6} strokeLinecap="round" className="stroke-aqua/60" />
+          <path d={sea} className="fill-aqua/60" />
           {waves.map((wave, index) => (
             <path
               key={wave.length}
@@ -116,7 +116,7 @@ export function RouteMap({ className, children }: { className?: string; children
               opacity={0.75 - index * 0.13}
             />
           ))}
-          <path d={beach} className="fill-shore" />
+          <path d={beach} className="fill-peach" />
           <path d={beach} fill="url(#sand)" />
 
           <g aria-hidden className="font-sans">
@@ -142,19 +142,19 @@ export function RouteMap({ className, children }: { className?: string; children
           <path
             {...routeLine}
             data-draw
-            className="stroke-terracotta/15 [stroke-width:56] lg:[stroke-width:32]"
+            className="stroke-toffee/15 [stroke-width:56] lg:[stroke-width:32]"
           />
           <path {...routeLine} data-draw className="stroke-white [stroke-width:26] lg:[stroke-width:15]" />
           <path
             {...routeLine}
             data-draw
             data-route
-            className="stroke-terracotta [stroke-width:15] lg:[stroke-width:8.5]"
+            className="stroke-toffee [stroke-width:15] lg:[stroke-width:8.5]"
           />
           <BlockStops />
 
           <g data-walker opacity={0} className="motion-safe:opacity-100">
-            <circle r={11} strokeWidth={4} className={cn('fill-white stroke-terracotta', readable)} />
+            <circle r={11} strokeWidth={4} className={cn('fill-white stroke-toffee', readable)} />
           </g>
 
           <g transform={`translate(${start.x} ${start.y})`}>
@@ -168,8 +168,8 @@ export function RouteMap({ className, children }: { className?: string; children
           <g transform={`translate(${end.x} ${end.y})`}>
             <g className={readable}>
               <g data-beach>
-                <circle r={30} className="fill-terracotta stroke-white" strokeWidth={4} />
-                <Waves x={-15} y={-15} width={30} height={30} strokeWidth={1.5} className="text-white" />
+                <circle r={30} className="fill-aqua stroke-white" strokeWidth={4} />
+                <Waves x={-15} y={-15} width={30} height={30} strokeWidth={1.5} className="text-espresso" />
                 <text y={64} textAnchor="middle" className="fill-espresso font-hand text-[25px]">
                   La playa
                 </text>

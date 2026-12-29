@@ -23,7 +23,7 @@ export function Layout() {
     <>
       <a
         href="#contenido"
-        className="fixed top-3 left-3 z-50 -translate-y-20 rounded-full bg-cream px-5 py-3 text-espresso focus:translate-y-0"
+        className="fixed top-3 left-3 z-50 -translate-y-20 rounded-full bg-white px-5 py-3 text-espresso focus:translate-y-0"
       >
         Saltar al contenido
       </a>

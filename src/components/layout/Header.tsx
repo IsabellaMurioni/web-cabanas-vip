@@ -14,7 +14,7 @@ const SUBMENU_ID = 'submenu-cabanas'
 const subItems = navItems.find((item) => item.children)?.children ?? []
 
 const linkClass =
-  'relative py-2 text-lg after:absolute after:inset-x-0 after:bottom-1 after:h-px after:origin-left after:scale-x-0 after:bg-current after:transition-transform after:duration-500 after:ease-soft hover:after:scale-x-100 aria-[current=page]:after:scale-x-100'
+  'relative py-2 text-lg font-medium after:absolute after:inset-x-0 after:bottom-1 after:h-0.5 after:origin-left after:scale-x-0 after:bg-(--underline) after:transition-transform after:duration-500 after:ease-soft hover:after:scale-x-100 aria-[current=page]:after:scale-x-100'
 
 /** Transparente al inicio de la página; después, clara u oscura según el fondo que tenga detrás. */
 export function Header() {
@@ -33,7 +33,9 @@ export function Header() {
       onBlur={(event) => !event.currentTarget.contains(event.relatedTarget) && closeSub()}
       className={cn(
         'fixed inset-x-0 top-0 z-40 border-b transition-colors duration-500',
-        dark ? 'border-cream/20 text-cream' : 'border-brown/15 text-brown',
+        dark
+          ? 'border-white/20 text-white [--underline:var(--color-aqua)]'
+          : 'border-caramel/40 text-brown [--underline:var(--color-caramel)]',
       )}
     >
       {/* El fondo baja como una cortina y crece junto con la barra. */}
@@ -41,7 +43,7 @@ export function Header() {
         aria-hidden
         className={cn(
           'absolute inset-0 -z-10 origin-top transition-[scale,background-color] duration-500 ease-soft',
-          dark ? 'bg-espresso' : 'bg-cream',
+          dark ? 'bg-espresso' : 'bg-white',
           solid ? 'scale-y-100' : 'scale-y-0',
         )}
       />
@@ -69,7 +71,7 @@ export function Header() {
                   >
                     <ChevronDown
                       aria-hidden
-                      strokeWidth={1.5}
+                      strokeWidth={2}
                       className={cn(
                         'size-4 transition-transform duration-500 ease-soft',
                         subOpen && 'rotate-180',

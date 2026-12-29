@@ -27,8 +27,8 @@ export function ComplexSpaces() {
   const mediaRef = useAnimation<HTMLDivElement>(growMedia)
 
   return (
-    // El crema se aclara de a poco hasta el blanco de la sección del mapa.
-    <section className="bg-[linear-gradient(to_top,white,var(--color-cream)_55rem)] pb-section">
+    // El blanco pasa a durazno y vuelve a blanco antes del mapa.
+    <section className="bg-[linear-gradient(white,var(--color-peach)_45%,white_calc(100%-6rem))] pb-section">
       <div ref={mediaRef} className="h-svh">
         <MediaSlot media={media.complejo} className="h-full" />
       </div>

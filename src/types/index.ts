@@ -7,7 +7,7 @@ export interface Media {
   /** Punto de la imagen que se mantiene a la vista al recortar, como `50% 30%`. */
   position?: string
   /** Si está, `src` es la foto que se ve mientras carga. */
-  video?: { small: string; large?: string }
+  video?: { phone: string; desktop: string }
 }
 
 /** Sin `media` se muestra un color liso en su lugar. */

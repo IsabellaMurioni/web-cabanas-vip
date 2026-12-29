@@ -8,11 +8,11 @@ import { cabins } from '@/data/cabins'
 import { usePageMeta } from '@/hooks/usePageMeta'
 
 const colors = [
-  ['Crema', 'bg-cream'],
-  ['Arena', 'bg-sand'],
-  ['Piedra', 'bg-stone'],
-  ['Rosa viejo', 'bg-rose'],
-  ['Terracota', 'bg-terracotta'],
+  ['Blanco', 'bg-white'],
+  ['Durazno', 'bg-peach'],
+  ['Caramelo', 'bg-caramel'],
+  ['Celeste', 'bg-aqua'],
+  ['Caramelo oscuro', 'bg-toffee'],
   ['Marrón', 'bg-brown'],
   ['Café', 'bg-espresso'],
 ]
@@ -22,7 +22,14 @@ export default function StyleGuidePage() {
 
   return (
     <>
-      <PageHero eyebrow="Guía de estilos" title={<>El <em>sistema</em> visual</>} />
+      <PageHero
+        eyebrow="Guía de estilos"
+        title={
+          <>
+            El <em>sistema</em> visual
+          </>
+        }
+      />
 
       <Section>
         <Heading eyebrow="Colores">Paleta</Heading>
@@ -36,17 +43,18 @@ export default function StyleGuidePage() {
         </ul>
       </Section>
 
-      <Section tone="sand">
+      <Section tone="peach">
         <div className="space-y-12">
-          <Heading size="display">Cabañas Vip, <em>a pasos</em> del mar</Heading>
-          <Heading eyebrow="Texto manuscrito">¿Cuántos <em>son</em>?</Heading>
+          <Heading size="display">
+            Cabañas Vip, <em>a pasos</em> del mar
+          </Heading>
+          <Heading eyebrow="Texto manuscrito">
+            ¿Cuántos <em>son</em>?
+          </Heading>
           <Heading size="lead" className="max-w-3xl">
             Cabañas independientes, con cocina equipada, pileta y quincho para compartir.
           </Heading>
-          <p className="max-w-xl">
-            Texto de lectura: ingreso desde las 16:00 h y salida hasta las 09:00 h.
-
-          </p>
+          <p className="max-w-xl">Texto de lectura: ingreso desde las 16:00 h y salida hasta las 09:00 h.</p>
         </div>
       </Section>
 
@@ -54,16 +62,22 @@ export default function StyleGuidePage() {
         <Heading eyebrow="Acciones">Botones</Heading>
         <div className="mt-12 flex flex-wrap gap-4">
           <Button>Reservar</Button>
-          <Button variant="outline" arrow>Ver las cabañas</Button>
+          <Button variant="outline" arrow>
+            Ver las cabañas
+          </Button>
           <Button disabled>No disponible</Button>
         </div>
       </Section>
 
       <Section tone="dark">
-        <Heading>Sobre <em>oscuro</em></Heading>
+        <Heading>
+          Sobre <em>oscuro</em>
+        </Heading>
         <div className="mt-12 flex flex-wrap gap-4">
           <Button variant="light">Reservar</Button>
-          <Button variant="outline-light" arrow>Ver servicios</Button>
+          <Button variant="outline-light" arrow>
+            Ver servicios
+          </Button>
         </div>
       </Section>
 
@@ -76,18 +90,27 @@ export default function StyleGuidePage() {
         </div>
       </Section>
 
-      <Section tone="sand">
+      <Section tone="peach">
         <Heading eyebrow="Reservas">Formulario</Heading>
-        <form className="mt-12 grid max-w-4xl gap-8 sm:grid-cols-2" onSubmit={(event) => event.preventDefault()}>
+        <form
+          className="mt-12 grid max-w-4xl gap-8 sm:grid-cols-2"
+          onSubmit={(event) => event.preventDefault()}
+        >
           <TextField label="Nombre" name="nombre" autoComplete="name" required />
           <SelectField label="Personas" name="personas" required defaultValue="">
-            <option value="" disabled>Elegí una cantidad</option>
-            {[1, 2, 3, 4, 5, 6, 7].map((count) => <option key={count}>{count}</option>)}
+            <option value="" disabled>
+              Elegí una cantidad
+            </option>
+            {[1, 2, 3, 4, 5, 6, 7].map((count) => (
+              <option key={count}>{count}</option>
+            ))}
           </SelectField>
           <TextField label="Ingreso" name="ingreso" type="date" required />
           <TextField label="Salida" name="salida" type="date" required />
           <TextAreaField label="Mensaje" name="mensaje" className="sm:col-span-2" />
-          <Button type="submit" className="justify-self-start">Enviar</Button>
+          <Button type="submit" className="justify-self-start">
+            Enviar
+          </Button>
         </form>
       </Section>
     </>

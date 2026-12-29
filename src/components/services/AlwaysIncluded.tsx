@@ -16,7 +16,9 @@ export function AlwaysIncluded() {
       >
         {includedServices.map(({ icon: Icon, title, description }) => (
           <li key={title}>
-            <Icon aria-hidden strokeWidth={1} className="mx-auto size-10 text-terracotta" />
+            <span className="mx-auto flex size-20 items-center justify-center rounded-full bg-aqua text-espresso">
+              <Icon aria-hidden strokeWidth={1.25} className="size-9" />
+            </span>
             <h3 className="mt-5 text-xl sm:text-2xl">{title}</h3>
             <p className="mx-auto mt-2 max-w-52 text-balance">{description}</p>
           </li>

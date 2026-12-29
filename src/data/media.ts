@@ -28,26 +28,17 @@ function photo(name: string, alt: string, position?: string): Media {
   }
 }
 
-/** Video sin sonido que se repite. La foto `nombre.webp` se ve mientras carga. */
-function video(name: string, alt: string, options: { large?: boolean; position?: string } = {}): Media {
+/** Video sin sonido que se repite, con una versión para celular. La foto `nombre.webp` se ve mientras carga. */
+function video(name: string, alt: string): Media {
   const file = (suffix: string) => find(videoFiles, `../assets/videos/${name}${suffix}`)
-  return {
-    src: file('.webp'),
-    alt,
-    position: options.position,
-    video: { small: file('-1280.mp4'), large: options.large ? file('-1600.mp4') : undefined },
-  }
+  return { src: file('.webp'), alt, video: { phone: file('-celular.mp4'), desktop: file('.mp4') } }
 }
 
 export const media = {
-  llegada: video('llegada', 'Vista aérea del complejo y la pileta, con el mar en el horizonte', {
-    large: true,
-  }),
-  complejo: video('complejo', 'Las cabañas y el jardín central vistos desde arriba', { large: true }),
+  llegada: video('llegada', 'Vista aérea del complejo y la pileta, con el mar en el horizonte'),
+  complejo: video('complejo', 'Las cabañas y el jardín central vistos desde arriba'),
   pileta: video('pileta', 'La pileta, con las reposeras y las sombrillas detrás'),
-  piletaDesdeArriba: video('pileta-desde-arriba', 'La pileta y el solárium vistos desde arriba', {
-    large: true,
-  }),
+  piletaDesdeArriba: video('pileta-desde-arriba', 'La pileta y el solárium vistos desde arriba'),
   relax: video('relax', 'Reposeras, mesas y sombrillas de paja en el jardín'),
   parrillas: video('parrillas', 'Las parrillas al aire libre, con mesas bajo las sombrillas'),
   frente: photo('exterior/frente', 'Frente de Cabañas Vip, con el cartel de entrada'),

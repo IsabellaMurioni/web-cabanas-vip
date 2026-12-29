@@ -38,15 +38,22 @@ export function PageHero({ eyebrow, title, size = 'short', media, children }: Pa
       ref={ref}
       data-dark
       className={cn(
-        'relative flex items-end overflow-hidden px-gutter pt-32 pb-24 text-cream lg:pb-14',
+        'relative flex items-end overflow-hidden px-gutter pt-32 pb-24 text-white lg:pb-14',
         size === 'full' ? 'min-h-svh' : 'min-h-[65svh]',
       )}
     >
       <div data-hero-media className="absolute inset-0">
         <MediaSlot tone="brown" media={media} priority className="h-full" />
       </div>
-      <div className="absolute inset-0 bg-linear-to-t from-espresso/75 via-espresso/20 to-espresso/50" />
-      <div data-hero-content className="relative">
+      <div
+        className={cn(
+          'absolute inset-0 bg-linear-to-t',
+          media?.video
+            ? 'from-espresso/85 via-espresso/40 to-espresso/55'
+            : 'from-espresso/75 via-espresso/20 to-espresso/50',
+        )}
+      />
+      <div data-hero-content className="relative [text-shadow:0_2px_18px_rgb(47_30_17/0.55)]">
         <Heading as="h1" size="display" eyebrow={eyebrow}>
           {title}
         </Heading>

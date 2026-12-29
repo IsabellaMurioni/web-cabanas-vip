@@ -6,19 +6,22 @@
 @import 'lenis/dist/lenis.css';
 
 @theme {
-  /* Colores */
-  --color-cream: #f6f2eb;
-  --color-sand: #e9e1d5;
-  --color-stone: #cfc3b4;
-  --color-brown: #5b4a42;
-  --color-espresso: #2b2320;
-  --color-terracotta: #8f4a32;
-  --color-rose: #b98c82;
+  /* Paleta: blanco (de Tailwind), durazno y caramelo; celeste para acentos */
+  --color-peach: #fadab0;
+  --color-caramel: #c5955d;
+  --color-aqua: #5ce1e6;
+
+  /* Versiones claras, para fondos */
+  --color-peach-light: #fff4e5;
+  --color-aqua-light: #dff8f9;
+
+  /* Versiones oscuras del caramelo, para textos y fondos oscuros */
+  --color-toffee: #8c5a26;
+  --color-brown: #5a3e26;
+  --color-espresso: #2f1e11;
 
   /* Solo para el mapa */
-  --color-sea: #bfd3d2;
-  --color-shore: #ecd6ae;
-  --color-leaf: #dfe3cf;
+  --color-leaf: #dcebc4;
 
   /* Tipografías */
   --font-serif: 'Newsreader Variable', Georgia, serif;
@@ -47,7 +50,7 @@
 
 @layer base {
   body {
-    @apply bg-cream font-sans text-body text-brown antialiased;
+    @apply bg-white font-sans text-body text-brown antialiased;
   }
 
   h1,

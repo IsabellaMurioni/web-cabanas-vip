@@ -9,10 +9,10 @@ import type { DayMoment } from '@/types'
 import { AlwaysIncluded } from './AlwaysIncluded'
 
 const backgrounds: Record<string, string> = {
-  manana: 'bg-cream text-brown',
-  tarde: 'bg-sand text-brown',
-  noche: 'bg-espresso text-cream',
-  incluido: 'bg-cream text-brown',
+  manana: 'bg-peach-light text-brown',
+  tarde: 'bg-aqua-light text-brown',
+  noche: 'bg-espresso text-white',
+  incluido: 'bg-white text-brown',
 }
 
 interface LayoutProps {
@@ -34,7 +34,7 @@ function Photo({
 function Intro({ moment, dark }: LayoutProps) {
   return (
     <>
-      <HandTitle as="h2" tone={dark ? 'inherit' : 'terracotta'}>
+      <HandTitle as="h2" tone={dark ? 'inherit' : 'toffee'}>
         {moment.title}
       </HandTitle>
       <Heading as="p" size="lead" className="mt-4 max-w-md lg:mt-6">
@@ -48,7 +48,7 @@ function ServiceList({ moment, className }: Pick<LayoutProps, 'moment'> & { clas
   return (
     <Reveal as="ul" className={cn('grid gap-8', className)}>
       {moment.services.map(({ title, description }) => (
-        <li key={title} className="border-t border-current/25 pt-5">
+        <li key={title} className="border-t-2 border-caramel pt-5">
           <h3 className="text-2xl">{title}</h3>
           <p className="mt-2 max-w-sm">{description}</p>
         </li>
@@ -70,14 +70,14 @@ function Morning({ moment, dark }: LayoutProps) {
       <Reveal className="grid grid-cols-5 items-end gap-3 sm:gap-5 lg:col-span-7 lg:col-start-6">
         <Photo
           moment={moment}
-          tone="stone"
+          tone="peach"
           sizes="(min-width: 1024px) 35vw, 60vw"
           className="col-span-3 aspect-[3/4]"
         />
         <Photo
           moment={moment}
           index={1}
-          tone="rose"
+          tone="caramel"
           sizes="(min-width: 1024px) 23vw, 40vw"
           className="col-span-2 aspect-[3/4]"
         />
@@ -91,7 +91,7 @@ function Afternoon({ moment, dark }: LayoutProps) {
   return (
     <>
       <Reveal>
-        <Photo moment={moment} tone="rose" className="aspect-[4/3] lg:aspect-auto lg:h-[min(56svh,40rem)]" />
+        <Photo moment={moment} tone="aqua" className="aspect-[4/3] lg:aspect-auto lg:h-[min(56svh,40rem)]" />
       </Reveal>
       <div className="mt-10 grid gap-10 lg:mt-14 lg:grid-cols-2">
         <div>
@@ -113,7 +113,7 @@ function Night({ moment, dark }: LayoutProps) {
       <Reveal className="mt-10 lg:mt-14">
         <Photo
           moment={moment}
-          tone="terracotta"
+          tone="caramel"
           sizes="(min-width: 1024px) 64rem, 100vw"
           className="aspect-[4/3] lg:aspect-auto lg:h-[min(56svh,38rem)]"
         />

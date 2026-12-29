@@ -42,14 +42,14 @@ export function PhotoViewer({ photos, index, onChange, onClose }: PhotoViewerPro
       aria-label="Fotos en pantalla completa"
       onCancel={onClose}
       onKeyDown={handleKeyDown}
-      className="h-dvh max-h-none w-full max-w-none bg-espresso text-cream"
+      className="h-dvh max-h-none w-full max-w-none bg-espresso text-white"
     >
       {photo && index !== null && (
         <div className="flex h-full flex-col">
           <div className="flex items-center justify-between px-4 py-3 sm:px-6">
             <p aria-live="polite">
               {photo.label}
-              <span className="ml-4 text-sm text-cream/70 tabular-nums">
+              <span className="ml-4 text-sm text-white/70 tabular-nums">
                 {position + 1} / {photos.length}
               </span>
             </p>

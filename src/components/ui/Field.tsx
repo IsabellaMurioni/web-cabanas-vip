@@ -3,14 +3,20 @@ import { useId } from 'react'
 import { cn } from '@/lib/cn'
 
 const control =
-  'w-full rounded-none border-0 border-b border-brown/50 bg-transparent py-3 text-body text-espresso transition-colors placeholder:text-brown/70 hover:border-brown focus:border-terracotta focus:outline-none focus-visible:shadow-[0_1px_0_0_var(--color-terracotta)]'
+  'w-full rounded-none border-0 border-b border-brown/50 bg-transparent py-3 text-body text-espresso transition-colors placeholder:text-brown/70 hover:border-brown focus:border-toffee focus:outline-none focus-visible:shadow-[0_1px_0_0_var(--color-toffee)]'
 
 interface FieldProps {
   label: string
   className?: string
 }
 
-function Wrapper({ id, label, required, className, children }: FieldProps & { id: string; required?: boolean; children: ReactNode }) {
+function Wrapper({
+  id,
+  label,
+  required,
+  className,
+  children,
+}: FieldProps & { id: string; required?: boolean; children: ReactNode }) {
   return (
     <div className={className}>
       <label htmlFor={id} className="text-sm">
@@ -31,7 +37,12 @@ export function TextField({ label, className, ...props }: FieldProps & Omit<Comp
   )
 }
 
-export function SelectField({ label, className, children, ...props }: FieldProps & Omit<ComponentProps<'select'>, 'id'>) {
+export function SelectField({
+  label,
+  className,
+  children,
+  ...props
+}: FieldProps & Omit<ComponentProps<'select'>, 'id'>) {
   const id = useId()
   return (
     <Wrapper id={id} label={label} required={props.required} className={className}>
@@ -42,7 +53,11 @@ export function SelectField({ label, className, children, ...props }: FieldProps
   )
 }
 
-export function TextAreaField({ label, className, ...props }: FieldProps & Omit<ComponentProps<'textarea'>, 'id'>) {
+export function TextAreaField({
+  label,
+  className,
+  ...props
+}: FieldProps & Omit<ComponentProps<'textarea'>, 'id'>) {
   const id = useId()
   return (
     <Wrapper id={id} label={label} required={props.required} className={className}>

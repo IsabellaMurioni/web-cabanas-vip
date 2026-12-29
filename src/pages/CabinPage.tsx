@@ -15,7 +15,10 @@ function CabinDetail({ cabin }: { cabin: Cabin }) {
   usePageMeta(cabin.name, cabin.summary)
 
   const facts = [
-    ['Personas', cabin.kind === 'casa' ? `Hasta ${cabin.capacity.max}` : cabin.name.replace(/\D*([\d/]+).*/, '$1')],
+    [
+      'Personas',
+      cabin.kind === 'casa' ? `Hasta ${cabin.capacity.max}` : cabin.name.replace(/\D*([\d/]+).*/, '$1'),
+    ],
     ['Superficie', cabin.area && `${cabin.area} m²`],
     ['Camas', bedsLabel(cabin.beds)],
     ['Baños', cabin.bathrooms],
@@ -23,7 +26,11 @@ function CabinDetail({ cabin }: { cabin: Cabin }) {
 
   return (
     <>
-      <PageHero size="full" eyebrow={cabin.kind === 'casa' ? 'Casa individual' : 'Cabaña'} title={cabin.name} />
+      <PageHero
+        size="full"
+        eyebrow={cabin.kind === 'casa' ? 'Casa individual' : 'Cabaña'}
+        title={cabin.name}
+      />
       <Section>
         <div className="grid gap-12 lg:grid-cols-2">
           <div>
@@ -34,9 +41,9 @@ function CabinDetail({ cabin }: { cabin: Cabin }) {
               </ButtonLink>
             </Reveal>
           </div>
-          <Reveal as="dl" className="border-t border-brown/20">
+          <Reveal as="dl" className="border-t border-caramel/60">
             {facts.map(([label, value]) => (
-              <div key={label} className="flex justify-between gap-6 border-b border-brown/20 py-4">
+              <div key={label} className="flex justify-between gap-6 border-b border-caramel/60 py-4">
                 <dt>{label}</dt>
                 <dd className="text-right text-espresso">{value}</dd>
               </div>
