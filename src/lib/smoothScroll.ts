@@ -1,8 +1,5 @@
-import gsap from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Lenis from 'lenis'
-
-gsap.registerPlugin(ScrollTrigger)
+import { gsap, ScrollTrigger } from './gsap'
 
 let lenis: Lenis | null = null
 

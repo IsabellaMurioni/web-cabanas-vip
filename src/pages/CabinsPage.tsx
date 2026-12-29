@@ -1,5 +1,6 @@
 import { PageHero } from '@/components/layout/PageHero'
 import { CabinCard } from '@/components/ui/CabinCard'
+import { Reveal } from '@/components/ui/Reveal'
 import { Section } from '@/components/ui/Section'
 import { cabins } from '@/data/cabins'
 import { usePageMeta } from '@/hooks/usePageMeta'
@@ -12,7 +13,7 @@ export default function CabinsPage() {
       <PageHero eyebrow="De 2 a 7 personas" title={<>Encontrá <em>tu</em> cabaña</>} />
       <Section>
         {/* Flex y no grid: así la última fila queda centrada. */}
-        <div className="flex flex-wrap justify-center gap-4">
+        <Reveal className="flex flex-wrap justify-center gap-4">
           {cabins.map((cabin) => (
             <CabinCard
               key={cabin.slug}
@@ -20,7 +21,7 @@ export default function CabinsPage() {
               className="w-full sm:w-[calc((100%-1rem)/2)] xl:w-[calc((100%-2rem)/3)]"
             />
           ))}
-        </div>
+        </Reveal>
       </Section>
     </>
   )

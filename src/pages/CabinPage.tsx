@@ -3,6 +3,7 @@ import { PageHero } from '@/components/layout/PageHero'
 import { ButtonLink } from '@/components/ui/Button'
 import { Gallery } from '@/components/ui/Gallery'
 import { Heading } from '@/components/ui/Heading'
+import { Reveal } from '@/components/ui/Reveal'
 import { Section } from '@/components/ui/Section'
 import { cabins } from '@/data/cabins'
 import { usePageMeta } from '@/hooks/usePageMeta'
@@ -27,18 +28,20 @@ function CabinDetail({ cabin }: { cabin: Cabin }) {
         <div className="grid gap-12 lg:grid-cols-2">
           <div>
             <Heading size="lead">{cabin.summary}</Heading>
-            <ButtonLink to={`/reserva?cabana=${cabin.slug}`} arrow className="mt-10">
-              Consultar disponibilidad
-            </ButtonLink>
+            <Reveal className="mt-10">
+              <ButtonLink to={`/reserva?cabana=${cabin.slug}`} arrow>
+                Consultar disponibilidad
+              </ButtonLink>
+            </Reveal>
           </div>
-          <dl className="border-t border-brown/20">
+          <Reveal as="dl" className="border-t border-brown/20">
             {facts.map(([label, value]) => (
               <div key={label} className="flex justify-between gap-6 border-b border-brown/20 py-4">
                 <dt>{label}</dt>
                 <dd className="text-right text-espresso">{value}</dd>
               </div>
             ))}
-          </dl>
+          </Reveal>
         </div>
       </Section>
       <Gallery key={cabin.slug} photos={cabin.photos} />

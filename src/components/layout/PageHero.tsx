@@ -1,7 +1,9 @@
 import type { ReactNode } from 'react'
 import { Heading } from '@/components/ui/Heading'
 import { MediaSlot } from '@/components/ui/MediaSlot'
+import { useAnimation } from '@/hooks/useAnimation'
 import { cn } from '@/lib/cn'
+import { gsap } from '@/lib/gsap'
 
 interface PageHeroProps {
   eyebrow?: string
@@ -11,21 +13,45 @@ interface PageHeroProps {
   children?: ReactNode
 }
 
+/** Al bajar, la foto y el texto se mueven a distinta velocidad. */
+function animateHero(section: HTMLElement) {
+  const find = gsap.utils.selector(section)
+  const extra = find('[data-hero-extra]')
+  if (extra.length) gsap.from(extra, { opacity: 0, y: 24, duration: 1.6, delay: 0.7, ease: 'expo.out' })
+
+  gsap
+    .timeline({
+      defaults: { ease: 'none' },
+      scrollTrigger: { trigger: section, start: 'top top', end: 'bottom top', scrub: true },
+    })
+    .to(find('[data-hero-media]'), { yPercent: 18 }, 0)
+    .to(find('[data-hero-content]'), { y: 160, opacity: 0 }, 0)
+}
+
 export function PageHero({ eyebrow, title, size = 'short', children }: PageHeroProps) {
+  const ref = useAnimation<HTMLElement>(animateHero)
+
   return (
     <section
+      ref={ref}
       className={cn(
         'relative flex items-end overflow-hidden px-gutter pt-32 pb-24 text-cream lg:pb-14',
         size === 'full' ? 'min-h-svh' : 'min-h-[65svh]',
       )}
     >
-      <MediaSlot tone="brown" className="absolute inset-0 h-full" />
+      <div data-hero-media className="absolute inset-0">
+        <MediaSlot tone="brown" className="h-full" />
+      </div>
       <div className="absolute inset-0 bg-linear-to-t from-espresso/75 to-espresso/15" />
-      <div className="relative">
+      <div data-hero-content className="relative">
         <Heading as="h1" size="display" eyebrow={eyebrow}>
           {title}
         </Heading>
-        {children && <div className="mt-6 max-w-xl">{children}</div>}
+        {children && (
+          <div data-hero-extra className="mt-6 max-w-xl">
+            {children}
+          </div>
+        )}
       </div>
     </section>
   )

@@ -2,6 +2,7 @@ import { ComplexSpaces } from '@/components/home/ComplexSpaces'
 import { PageHero } from '@/components/layout/PageHero'
 import { ButtonLink } from '@/components/ui/Button'
 import { Heading } from '@/components/ui/Heading'
+import { Reveal } from '@/components/ui/Reveal'
 import { Section } from '@/components/ui/Section'
 import { TOTAL_UNITS } from '@/data/cabins'
 import { usePageMeta } from '@/hooks/usePageMeta'
@@ -28,9 +29,11 @@ export default function HomePage() {
           Somos {TOTAL_UNITS} alojamientos independientes en Santa Clara del Mar, pensados para
           descansar en pareja, en familia o con amigos.
         </Heading>
-        <ButtonLink to="/cabanas" variant="outline" arrow className="mt-10">
-          Ver las cabañas
-        </ButtonLink>
+        <Reveal className="mt-10">
+          <ButtonLink to="/cabanas" variant="outline" arrow>
+            Ver las cabañas
+          </ButtonLink>
+        </Reveal>
       </Section>
       <ComplexSpaces />
     </>

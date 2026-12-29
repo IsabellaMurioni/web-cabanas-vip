@@ -1,5 +1,7 @@
 import type { ReactNode } from 'react'
+import { useAnimation } from '@/hooks/useAnimation'
 import { cn } from '@/lib/cn'
+import { gsap, SplitText } from '@/lib/gsap'
 
 interface HeadingProps {
   /** Texto manuscrito que va arriba del título. */
@@ -14,6 +16,38 @@ interface HeadingProps {
 
 const sizes = { lead: 'text-lead', title: 'text-title', display: 'text-display' }
 
+/** El título aparece letra por letra, de desenfocado a nítido; los textos largos, por renglón. */
+function animateHeading(root: HTMLElement) {
+  const title = root.querySelector<HTMLElement>('h1, h2, h3')
+  if (!title) return
+
+  const byLine = title.dataset.size === 'lead'
+  // El título principal ya está a la vista: no espera al scroll.
+  const scrollTrigger =
+    title.tagName === 'H1' ? undefined : { trigger: root, start: 'clamp(top 88%)', once: true }
+
+  gsap.set(root, { autoAlpha: 0 })
+
+  SplitText.create(title, {
+    type: byLine ? 'lines' : 'words,chars',
+    autoSplit: true,
+    onSplit: (split) => {
+      gsap.set(root, { autoAlpha: 1 })
+      const timeline = gsap.timeline({ scrollTrigger, onComplete: () => split.revert() })
+      const eyebrow = root.querySelector('[data-eyebrow]')
+      if (eyebrow) timeline.from(eyebrow, { opacity: 0, y: 12, duration: 1, ease: 'expo.out' }, 0)
+
+      return timeline.from(
+        byLine ? split.lines : split.chars,
+        byLine
+          ? { opacity: 0, y: 32, filter: 'blur(12px)', duration: 1.6, ease: 'expo.out', stagger: 0.13 }
+          : { opacity: 0, filter: 'blur(8px)', duration: 1.4, ease: 'expo.out', stagger: 0.025 },
+        0.1,
+      )
+    },
+  })
+}
+
 export function Heading({
   eyebrow,
   as: Tag = 'h2',
@@ -22,10 +56,18 @@ export function Heading({
   className,
   children,
 }: HeadingProps) {
+  const ref = useAnimation<HTMLDivElement>(animateHeading)
+
   return (
-    <div className={cn(align === 'center' && 'text-center', className)}>
-      {eyebrow && <p className="mb-5 font-hand text-lg leading-none sm:text-xl">{eyebrow}</p>}
-      <Tag className={sizes[size]}>{children}</Tag>
+    <div ref={ref} className={cn(align === 'center' && 'text-center', className)}>
+      {eyebrow && (
+        <p data-eyebrow className="mb-5 font-hand text-lg leading-none sm:text-xl">
+          {eyebrow}
+        </p>
+      )}
+      <Tag data-size={size} className={sizes[size]}>
+        {children}
+      </Tag>
     </div>
   )
 }

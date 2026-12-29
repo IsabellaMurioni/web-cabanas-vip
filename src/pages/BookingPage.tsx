@@ -1,6 +1,7 @@
 import { BookingForm } from '@/components/booking/BookingForm'
 import { PageHero } from '@/components/layout/PageHero'
 import { Heading } from '@/components/ui/Heading'
+import { Reveal } from '@/components/ui/Reveal'
 import { Section } from '@/components/ui/Section'
 import { bookingPolicies } from '@/data/booking'
 import { usePageMeta } from '@/hooks/usePageMeta'
@@ -19,7 +20,7 @@ export default function BookingPage() {
             </Heading>
             <BookingForm />
           </div>
-          <dl>
+          <Reveal as="dl">
             {bookingPolicies.map(({ icon: Icon, title, text }) => (
               <div key={title} className="border-t border-brown/20 py-5">
                 <dt className="flex items-center gap-3 text-espresso">
@@ -29,7 +30,7 @@ export default function BookingPage() {
                 <dd className="mt-1">{text}</dd>
               </div>
             ))}
-          </dl>
+          </Reveal>
         </div>
       </Section>
     </>
