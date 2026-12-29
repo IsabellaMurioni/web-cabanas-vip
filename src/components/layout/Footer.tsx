@@ -44,9 +44,9 @@ export function Footer() {
   return (
     <footer className="bg-espresso px-gutter pt-16 pb-24 text-cream lg:px-[clamp(3rem,5.5vw,7rem)] lg:pt-20 lg:pb-8">
       <div className="mx-auto max-w-[100rem]">
-        <Logo className="mx-auto h-32 lg:h-36" />
+        <Logo className="mx-auto h-20 lg:h-24" />
 
-        <div className="mt-14 grid gap-y-12 md:grid-cols-[1fr_1.9fr_1fr] md:gap-x-8 lg:mt-16 lg:grid-cols-3 lg:gap-x-14">
+        <div className="mt-12 grid gap-y-12 md:grid-cols-[1fr_1.9fr_1fr] md:gap-x-8 lg:mt-14 lg:grid-cols-3 lg:gap-x-14">
           <Column title="Explorar">
             {[...navItems, { label: 'Reservar', to: '/reserva' }].map(({ label, to }) => (
               <li key={to}>
