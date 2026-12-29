@@ -1,27 +1,52 @@
+import { Mail, MapPin, Phone } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { Link } from 'react-router'
 import { SocialIcon } from '@/components/ui/SocialIcon'
 import { navItems, site, socials, whatsappUrl } from '@/data/site'
 import { Logo } from './Logo'
 
-const linkClass = 'inline-flex min-h-11 items-center gap-3 underline-offset-4 hover:underline'
+const linkClass = 'inline-block py-1.5 underline-offset-4 hover:underline'
 
 function Column({ title, children }: { title: string; children: ReactNode }) {
   return (
     <div>
-      <h2 className="mb-5 font-sans text-sm font-normal tracking-normal text-cream/65">{title}</h2>
-      <ul className="space-y-1">{children}</ul>
+      <h2 className="border-b border-cream pb-4 text-[1.875rem] leading-none font-normal tracking-normal uppercase">
+        {title}
+      </h2>
+      <ul className="mt-5 space-y-1 text-lg">{children}</ul>
     </div>
   )
 }
 
+/** Enlace con su ícono dentro de un círculo fino. */
+function IconLink({ href, icon, children }: { href: string; icon: ReactNode; children: ReactNode }) {
+  const external = href.startsWith('http')
+  return (
+    <li>
+      <a
+        href={href}
+        {...(external && { target: '_blank', rel: 'noreferrer' })}
+        className="group inline-flex items-center gap-3 py-1.5"
+      >
+        <span className="flex size-8 shrink-0 items-center justify-center rounded-full border border-cream transition-colors duration-300 group-hover:bg-cream group-hover:text-espresso">
+          {icon}
+        </span>
+        <span className="wrap-anywhere underline-offset-4 group-hover:underline">{children}</span>
+      </a>
+    </li>
+  )
+}
+
+const [emailUser, emailDomain] = site.email.split('@')
+const iconProps = { 'aria-hidden': true, className: 'size-3.5', strokeWidth: 1.5 }
+
 export function Footer() {
   return (
-    <footer className="bg-espresso px-gutter pt-section pb-28 text-center text-cream lg:pb-10">
+    <footer className="bg-espresso px-gutter pt-16 pb-24 text-cream lg:px-[clamp(3rem,5.5vw,7rem)] lg:pt-20 lg:pb-8">
       <div className="mx-auto max-w-[100rem]">
-        <Logo tone="cream" className="mx-auto h-32 lg:h-40" />
+        <Logo tone="cream" className="mx-auto h-32 lg:h-36" />
 
-        <div className="mx-auto mt-16 grid max-w-6xl gap-16 md:grid-cols-3 md:gap-10 lg:mt-24">
+        <div className="mt-14 grid gap-y-12 md:grid-cols-[1fr_1.9fr_1fr] md:gap-x-8 lg:mt-16 lg:grid-cols-3 lg:gap-x-14">
           <Column title="Explorar">
             {[...navItems, { label: 'Reservar', to: '/reserva' }].map(({ label, to }) => (
               <li key={to}>
@@ -33,49 +58,31 @@ export function Footer() {
           </Column>
 
           <Column title="Contacto">
-            <li className="pb-3">
-              <a
-                href={whatsappUrl()}
-                target="_blank"
-                rel="noreferrer"
-                aria-label={`WhatsApp ${site.phoneLabel}`}
-                className="inline-flex min-h-12 items-center rounded-full border border-cream px-7 whitespace-nowrap transition-colors duration-300 hover:bg-cream hover:text-espresso"
-              >
-                {site.phoneLabel}
-              </a>
-            </li>
-            <li>
-              <a href={`mailto:${site.email}`} className={`${linkClass} wrap-anywhere`}>
-                {site.email}
-              </a>
-            </li>
-            <li>
-              <a href={site.mapsUrl} target="_blank" rel="noreferrer" className={linkClass}>
-                Cómo llegar
-              </a>
-            </li>
+            <IconLink href={whatsappUrl()} icon={<Phone {...iconProps} />}>
+              {site.phoneLabel}
+            </IconLink>
+            <IconLink href={`mailto:${site.email}`} icon={<Mail {...iconProps} />}>
+              {/* En columnas angostas, el corte va antes de la arroba. */}
+              {emailUser}
+              <wbr />@{emailDomain}
+            </IconLink>
+            <IconLink href={site.mapsUrl} icon={<MapPin {...iconProps} />}>
+              {site.location}, {site.region}
+            </IconLink>
           </Column>
 
           <Column title="Seguinos">
             {socials.map(({ network, label, url }) => (
-              <li key={network}>
-                <a href={url} target="_blank" rel="noreferrer" className={linkClass}>
-                  <SocialIcon network={network} className="size-[1.125rem]" />
-                  {label}
-                </a>
-              </li>
+              <IconLink key={network} href={url} icon={<SocialIcon network={network} className="size-3.5" />}>
+                {label}
+              </IconLink>
             ))}
           </Column>
         </div>
 
-        <div className="mt-section flex flex-col gap-2 border-t border-cream/15 pt-6 text-sm text-cream/65 sm:flex-row sm:justify-between">
-          <p>
-            © {new Date().getFullYear()} {site.name}. Todos los derechos reservados.
-          </p>
-          <p>
-            {site.location}, {site.region}
-          </p>
-        </div>
+        <p className="mt-16 border-t border-cream/20 pt-7 text-center text-[0.9375rem] text-cream/65">
+          © {new Date().getFullYear()} {site.name}. Todos los derechos reservados.
+        </p>
       </div>
     </footer>
   )
