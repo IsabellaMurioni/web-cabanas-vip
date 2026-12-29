@@ -1,0 +1,51 @@
+import { useParams } from 'react-router'
+import { PageHero } from '@/components/layout/PageHero'
+import { ButtonLink } from '@/components/ui/Button'
+import { Heading } from '@/components/ui/Heading'
+import { Section } from '@/components/ui/Section'
+import { cabins } from '@/data/cabins'
+import { usePageMeta } from '@/hooks/usePageMeta'
+import { bedsLabel } from '@/lib/format'
+import type { Cabin } from '@/types'
+import NotFoundPage from './NotFoundPage'
+
+function CabinDetail({ cabin }: { cabin: Cabin }) {
+  usePageMeta(cabin.name, cabin.summary)
+
+  const facts = [
+    ['Personas', cabin.kind === 'casa' ? `Hasta ${cabin.capacity.max}` : cabin.name.replace(/\D*([\d/]+).*/, '$1')],
+    ['Superficie', cabin.area && `${cabin.area} m²`],
+    ['Camas', bedsLabel(cabin.beds)],
+    ['Baños', cabin.bathrooms],
+  ].filter(([, value]) => value)
+
+  return (
+    <>
+      <PageHero eyebrow={cabin.kind === 'casa' ? 'Casa individual' : 'Cabaña'} title={cabin.name} />
+      <Section>
+        <div className="grid gap-12 lg:grid-cols-2">
+          <div>
+            <Heading size="lead">{cabin.summary}</Heading>
+            <ButtonLink to="/reserva" arrow className="mt-10">
+              Consultar disponibilidad
+            </ButtonLink>
+          </div>
+          <dl className="border-t border-brown/20">
+            {facts.map(([label, value]) => (
+              <div key={label} className="flex justify-between gap-6 border-b border-brown/20 py-4">
+                <dt>{label}</dt>
+                <dd className="text-right text-espresso">{value}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </Section>
+    </>
+  )
+}
+
+export default function CabinPage() {
+  const { slug } = useParams()
+  const cabin = cabins.find((item) => item.slug === slug)
+  return cabin ? <CabinDetail cabin={cabin} /> : <NotFoundPage />
+}
