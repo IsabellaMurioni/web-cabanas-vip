@@ -31,6 +31,7 @@ src/
 │   ├── booking/  Formulario de reserva
 │   ├── home/     Secciones del inicio
 │   ├── layout/   Menú, pie de página, portada de página
+│   ├── services/ El día de un huésped, en la página de servicios
 │   └── ui/       Botones, títulos, tarjetas, galería, formularios
 ├── data/         Textos y datos: cabañas, servicios, reservas, contacto
 ├── hooks/        Lógica reutilizable de React

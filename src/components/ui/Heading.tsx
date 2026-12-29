@@ -7,7 +7,8 @@ import { handwrite } from '@/lib/handwrite'
 interface HeadingProps {
   /** Texto manuscrito que va arriba del título. */
   eyebrow?: string
-  as?: 'h1' | 'h2' | 'h3'
+  /** `p` para frases destacadas que no son un título. */
+  as?: 'h1' | 'h2' | 'h3' | 'p'
   size?: 'lead' | 'title' | 'display'
   align?: 'left' | 'center'
   className?: string
@@ -19,7 +20,7 @@ const sizes = { lead: 'text-lead', title: 'text-title', display: 'text-display' 
 
 /** El título aparece letra por letra, de desenfocado a nítido; los textos largos, por renglón. */
 function animateHeading(root: HTMLElement) {
-  const title = root.querySelector<HTMLElement>('h1, h2, h3')
+  const title = root.querySelector<HTMLElement>('[data-size]')
   if (!title) return
 
   const byLine = title.dataset.size === 'lead'
@@ -66,7 +67,10 @@ export function Heading({
           {eyebrow}
         </p>
       )}
-      <Tag data-size={size} className={sizes[size]}>
+      <Tag
+        data-size={size}
+        className={cn(sizes[size], Tag === 'p' && 'font-serif font-light tracking-[-0.025em] text-balance')}
+      >
         {children}
       </Tag>
     </div>

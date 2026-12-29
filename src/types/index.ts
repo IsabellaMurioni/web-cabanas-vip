@@ -22,9 +22,21 @@ export interface Cabin {
 }
 
 export interface Service {
-  id: string
   title: string
   description: string
+}
+
+export interface IncludedService extends Service {
+  icon: LucideIcon
+}
+
+/** Un momento del día, con los servicios que se usan en ese rato. */
+export interface DayMoment {
+  id: 'manana' | 'tarde' | 'noche'
+  title: string
+  phrase: string
+  services: Service[]
+  photos: Photo[]
 }
 
 export interface FaqItem {
