@@ -3,6 +3,7 @@ import { HandTitle } from '@/components/ui/HandTitle'
 import { Heading } from '@/components/ui/Heading'
 import { MediaSlot } from '@/components/ui/MediaSlot'
 import { Reveal } from '@/components/ui/Reveal'
+import { media } from '@/data/media'
 import { spaces } from '@/data/spaces'
 import { useAnimation } from '@/hooks/useAnimation'
 import { cn } from '@/lib/cn'
@@ -29,7 +30,7 @@ export function ComplexSpaces() {
     // El crema se aclara de a poco hasta el blanco de la sección del mapa.
     <section className="bg-[linear-gradient(to_top,white,var(--color-cream)_55rem)] pb-section">
       <div ref={mediaRef} className="h-svh">
-        <MediaSlot tone="stone" className="h-full" />
+        <MediaSlot media={media.complejo} className="h-full" />
       </div>
 
       <div className="mx-auto max-w-[106rem] px-gutter">
@@ -45,12 +46,12 @@ export function ComplexSpaces() {
         </div>
 
         <div className="mt-16 grid gap-20 lg:mt-28 lg:gap-32">
-          {spaces.map(({ id, title, text, tone, src }, index) => {
+          {spaces.map(({ id, title, text, tone, media }, index) => {
             const mirrored = index % 2 === 1
             return (
               <article key={id} className="grid items-center gap-8 lg:grid-cols-12 lg:gap-x-10">
                 <Reveal className={cn('lg:col-span-7', mirrored && 'lg:order-2 lg:col-start-6')}>
-                  <MediaSlot tone={tone} src={src} alt={title} className="aspect-[4/3]" />
+                  <MediaSlot tone={tone} media={media} className="aspect-[4/3]" />
                 </Reveal>
                 <div className={cn('lg:col-span-4', mirrored ? 'lg:col-start-1' : 'lg:col-start-9')}>
                   <HandTitle>{title}</HandTitle>

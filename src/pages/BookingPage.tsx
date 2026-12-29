@@ -4,6 +4,7 @@ import { Heading } from '@/components/ui/Heading'
 import { Reveal } from '@/components/ui/Reveal'
 import { Section } from '@/components/ui/Section'
 import { bookingPolicies } from '@/data/booking'
+import { media } from '@/data/media'
 import { usePageMeta } from '@/hooks/usePageMeta'
 
 export default function BookingPage() {
@@ -11,7 +12,15 @@ export default function BookingPage() {
 
   return (
     <>
-      <PageHero eyebrow="Reservas" title={<>Reservá <em>tu</em> lugar</>} />
+      <PageHero
+        media={media.frente}
+        eyebrow="Reservas"
+        title={
+          <>
+            Reservá <em>tu</em> lugar
+          </>
+        }
+      />
       <Section>
         <div className="grid gap-16 lg:grid-cols-2 lg:gap-24">
           <div>

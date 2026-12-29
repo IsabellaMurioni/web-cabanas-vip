@@ -4,12 +4,14 @@ import { MediaSlot } from '@/components/ui/MediaSlot'
 import { useAnimation } from '@/hooks/useAnimation'
 import { cn } from '@/lib/cn'
 import { gsap } from '@/lib/gsap'
+import type { Media } from '@/types'
 
 interface PageHeroProps {
   eyebrow?: string
   title: ReactNode
   /** `full` ocupa toda la pantalla (inicio y cada cabaña); `short`, el resto. */
   size?: 'full' | 'short'
+  media?: Media
   children?: ReactNode
 }
 
@@ -28,7 +30,7 @@ function animateHero(section: HTMLElement) {
     .to(find('[data-hero-content]'), { y: 160, opacity: 0 }, 0)
 }
 
-export function PageHero({ eyebrow, title, size = 'short', children }: PageHeroProps) {
+export function PageHero({ eyebrow, title, size = 'short', media, children }: PageHeroProps) {
   const ref = useAnimation<HTMLElement>(animateHero)
 
   return (
@@ -41,9 +43,9 @@ export function PageHero({ eyebrow, title, size = 'short', children }: PageHeroP
       )}
     >
       <div data-hero-media className="absolute inset-0">
-        <MediaSlot tone="brown" className="h-full" />
+        <MediaSlot tone="brown" media={media} priority className="h-full" />
       </div>
-      <div className="absolute inset-0 bg-linear-to-t from-espresso/75 to-espresso/15" />
+      <div className="absolute inset-0 bg-linear-to-t from-espresso/75 via-espresso/20 to-espresso/50" />
       <div data-hero-content className="relative">
         <Heading as="h1" size="display" eyebrow={eyebrow}>
           {title}

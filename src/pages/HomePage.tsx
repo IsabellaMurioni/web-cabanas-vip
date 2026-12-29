@@ -6,6 +6,7 @@ import { Heading } from '@/components/ui/Heading'
 import { Reveal } from '@/components/ui/Reveal'
 import { Section } from '@/components/ui/Section'
 import { TOTAL_UNITS } from '@/data/cabins'
+import { media } from '@/data/media'
 import { usePageMeta } from '@/hooks/usePageMeta'
 
 export default function HomePage() {
@@ -15,6 +16,7 @@ export default function HomePage() {
     <>
       <PageHero
         size="full"
+        media={media.llegada}
         eyebrow="Santa Clara del Mar"
         title={
           <>
@@ -28,8 +30,8 @@ export default function HomePage() {
       </PageHero>
       <Section>
         <Heading eyebrow="El complejo" size="lead" className="max-w-3xl">
-          Somos {TOTAL_UNITS} alojamientos independientes en Santa Clara del Mar, pensados para
-          descansar en pareja, en familia o con amigos.
+          Somos {TOTAL_UNITS} alojamientos independientes en Santa Clara del Mar, pensados para descansar en
+          pareja, en familia o con amigos.
         </Heading>
         <Reveal className="mt-10">
           <ButtonLink to="/cabanas" variant="outline" arrow>

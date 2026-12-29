@@ -52,12 +52,7 @@ export function Gallery({ photos }: { photos: Photo[] }) {
               onClick={() => setViewing(index)}
               className="block w-full cursor-zoom-in focus-visible:-outline-offset-8"
             >
-              <MediaSlot
-                src={photo.src}
-                alt={photo.label}
-                tone={toneFor(index)}
-                className="aspect-[4/5] sm:aspect-[3/2]"
-              />
+              <MediaSlot media={photo.media} tone={toneFor(index)} className="aspect-[4/5] sm:aspect-[3/2]" />
             </button>
           </li>
         ))}

@@ -26,7 +26,11 @@ Abre en http://localhost:5173. La guía visual está en http://localhost:5173/es
 
 ```
 src/
-├── assets/       Logo e imágenes (`anterior/` guarda las fotos de la web vieja, sin uso)
+├── assets/
+│   ├── logo/
+│   ├── fotos/    Fotos por tema, cada una en tres anchos (800, 1600 y 2400)
+│   ├── videos/   Videos cortos sin sonido, con la foto que se ve mientras cargan
+│   └── anterior/ Fotos de la web vieja, sin uso
 ├── components/
 │   ├── booking/  Formulario de reserva
 │   ├── home/     Secciones del inicio
@@ -41,4 +45,4 @@ src/
 └── types/        Tipos de TypeScript
 ```
 
-Para cambiar un dato (capacidad, teléfono, condiciones) alcanza con editar `src/data`.
+Para cambiar un dato (capacidad, teléfono, condiciones) alcanza con editar `src/data`. Qué foto o video va en cada lugar se define en `src/data/media.ts`.

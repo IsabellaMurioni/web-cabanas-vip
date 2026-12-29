@@ -62,11 +62,10 @@ export function PhotoViewer({ photos, index, onChange, onClose }: PhotoViewerPro
             onTouchEnd={handleTouchEnd}
           >
             <MediaSlot
-              src={photo.src}
-              alt={photo.label}
+              media={photo.media}
               fit="contain"
               tone="brown"
-              className={photo.src ? 'h-full' : 'aspect-[3/2] max-h-full sm:w-auto sm:h-full'}
+              className={photo.media ? 'h-full' : 'aspect-[3/2] max-h-full sm:w-auto sm:h-full'}
             />
           </div>
 

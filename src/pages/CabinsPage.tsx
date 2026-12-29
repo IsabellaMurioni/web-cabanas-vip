@@ -3,14 +3,26 @@ import { CabinCard } from '@/components/ui/CabinCard'
 import { Reveal } from '@/components/ui/Reveal'
 import { Section } from '@/components/ui/Section'
 import { cabins } from '@/data/cabins'
+import { media } from '@/data/media'
 import { usePageMeta } from '@/hooks/usePageMeta'
 
 export default function CabinsPage() {
-  usePageMeta('Cabañas', 'Cabañas para 2, 3, 4 y 6/7 personas, y Casa Jamaica para 5, en Santa Clara del Mar.')
+  usePageMeta(
+    'Cabañas',
+    'Cabañas para 2, 3, 4 y 6/7 personas, y Casa Jamaica para 5, en Santa Clara del Mar.',
+  )
 
   return (
     <>
-      <PageHero eyebrow="De 2 a 7 personas" title={<>Encontrá <em>tu</em> cabaña</>} />
+      <PageHero
+        media={media.desdeElAire}
+        eyebrow="De 2 a 7 personas"
+        title={
+          <>
+            Encontrá <em>tu</em> cabaña
+          </>
+        }
+      />
       <Section>
         {/* Flex y no grid: así la última fila queda centrada. */}
         <Reveal className="flex flex-wrap justify-center gap-4">

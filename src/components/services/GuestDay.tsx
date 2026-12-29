@@ -25,10 +25,10 @@ function Photo({
   moment,
   index = 0,
   tone,
+  sizes,
   className,
-}: Pick<LayoutProps, 'moment'> & { index?: number; tone: MediaTone; className?: string }) {
-  const photo = moment.photos[index]
-  return <MediaSlot tone={tone} src={photo?.src} alt={photo?.label} className={className} />
+}: Pick<LayoutProps, 'moment'> & { index?: number; tone: MediaTone; sizes?: string; className?: string }) {
+  return <MediaSlot tone={tone} media={moment.media[index]} sizes={sizes} className={className} />
 }
 
 function Intro({ moment, dark }: LayoutProps) {
@@ -68,8 +68,19 @@ function Morning({ moment, dark }: LayoutProps) {
         <ServiceList moment={moment} />
       </div>
       <Reveal className="grid grid-cols-5 items-end gap-3 sm:gap-5 lg:col-span-7 lg:col-start-6">
-        <Photo moment={moment} tone="stone" className="col-span-3 aspect-[3/4]" />
-        <Photo moment={moment} index={1} tone="rose" className="col-span-2 aspect-[3/4]" />
+        <Photo
+          moment={moment}
+          tone="stone"
+          sizes="(min-width: 1024px) 35vw, 60vw"
+          className="col-span-3 aspect-[3/4]"
+        />
+        <Photo
+          moment={moment}
+          index={1}
+          tone="rose"
+          sizes="(min-width: 1024px) 23vw, 40vw"
+          className="col-span-2 aspect-[3/4]"
+        />
       </Reveal>
     </div>
   )
@@ -103,6 +114,7 @@ function Night({ moment, dark }: LayoutProps) {
         <Photo
           moment={moment}
           tone="terracotta"
+          sizes="(min-width: 1024px) 64rem, 100vw"
           className="aspect-[4/3] lg:aspect-auto lg:h-[min(56svh,38rem)]"
         />
       </Reveal>

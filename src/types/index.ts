@@ -1,9 +1,19 @@
 import type { LucideIcon } from 'lucide-react'
 
-/** Sin `src` se muestra un color liso en su lugar. */
+export interface Media {
+  src: string
+  srcSet?: string
+  alt: string
+  /** Punto de la imagen que se mantiene a la vista al recortar, como `50% 30%`. */
+  position?: string
+  /** Si está, `src` es la foto que se ve mientras carga. */
+  video?: { small: string; large?: string }
+}
+
+/** Sin `media` se muestra un color liso en su lugar. */
 export interface Photo {
   label: string
-  src?: string
+  media?: Media
 }
 
 export interface Cabin {
@@ -36,7 +46,7 @@ export interface DayMoment {
   title: string
   phrase: string
   services: Service[]
-  photos: Photo[]
+  media: Media[]
 }
 
 export interface FaqItem {
