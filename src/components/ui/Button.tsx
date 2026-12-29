@@ -3,13 +3,13 @@ import type { ComponentProps, ReactNode } from 'react'
 import { Link } from 'react-router'
 import { cn } from '@/lib/cn'
 
-type Variant = 'solid' | 'outline' | 'light' | 'outline-light'
+type Variant = 'solid' | 'outline' | 'light'
 
 const variants: Record<Variant, string> = {
-  solid: 'border-caramel bg-caramel text-espresso hover:border-aqua hover:bg-aqua',
-  outline: 'border-brown/60 text-brown hover:border-brown hover:bg-brown hover:text-white',
-  light: 'border-peach bg-peach text-espresso hover:border-aqua hover:bg-aqua',
-  'outline-light': 'border-white/60 text-white hover:border-aqua hover:bg-aqua hover:text-espresso',
+  solid:
+    'border-coral bg-coral font-bold text-white text-shadow-soft hover:border-aqua hover:bg-aqua hover:text-ink hover:text-shadow-none',
+  outline: 'border-caramel text-ink hover:bg-peach',
+  light: 'border-white bg-white font-bold text-toffee hover:border-aqua hover:bg-aqua hover:text-ink',
 }
 
 interface StyleProps {

@@ -9,16 +9,14 @@ import type { DayMoment } from '@/types'
 import { AlwaysIncluded } from './AlwaysIncluded'
 
 const backgrounds: Record<string, string> = {
-  manana: 'bg-peach-light text-brown',
-  tarde: 'bg-aqua-light text-brown',
-  noche: 'bg-espresso text-white',
-  incluido: 'bg-white text-brown',
+  manana: 'bg-white text-ink',
+  tarde: 'bg-aqua-light text-ink',
+  noche: 'bg-beige text-ink',
+  incluido: 'bg-white text-ink',
 }
 
 interface LayoutProps {
   moment: DayMoment
-  /** El fondo está oscuro en este momento. */
-  dark: boolean
 }
 
 function Photo({
@@ -27,16 +25,14 @@ function Photo({
   tone,
   sizes,
   className,
-}: Pick<LayoutProps, 'moment'> & { index?: number; tone: MediaTone; sizes?: string; className?: string }) {
+}: LayoutProps & { index?: number; tone: MediaTone; sizes?: string; className?: string }) {
   return <MediaSlot tone={tone} media={moment.media[index]} sizes={sizes} className={className} />
 }
 
-function Intro({ moment, dark }: LayoutProps) {
+function Intro({ moment }: LayoutProps) {
   return (
     <>
-      <HandTitle as="h2" tone={dark ? 'inherit' : 'toffee'}>
-        {moment.title}
-      </HandTitle>
+      <HandTitle as="h2">{moment.title}</HandTitle>
       <Heading as="p" size="lead" className="mt-4 max-w-md lg:mt-6">
         {moment.phrase}
       </Heading>
@@ -44,7 +40,7 @@ function Intro({ moment, dark }: LayoutProps) {
   )
 }
 
-function ServiceList({ moment, className }: Pick<LayoutProps, 'moment'> & { className?: string }) {
+function ServiceList({ moment, className }: LayoutProps & { className?: string }) {
   return (
     <Reveal as="ul" className={cn('grid gap-8', className)}>
       {moment.services.map(({ title, description }) => (
@@ -58,12 +54,12 @@ function ServiceList({ moment, className }: Pick<LayoutProps, 'moment'> & { clas
 }
 
 /** Texto a la izquierda; dos fotos escalonadas a la derecha. */
-function Morning({ moment, dark }: LayoutProps) {
+function Morning({ moment }: LayoutProps) {
   return (
     <div className="grid gap-12 lg:grid-cols-12 lg:gap-x-10">
       <div className="flex flex-col justify-between gap-12 lg:col-span-4">
         <div>
-          <Intro moment={moment} dark={dark} />
+          <Intro moment={moment} />
         </div>
         <ServiceList moment={moment} />
       </div>
@@ -87,7 +83,7 @@ function Morning({ moment, dark }: LayoutProps) {
 }
 
 /** Una foto panorámica y el texto debajo, a lo ancho. */
-function Afternoon({ moment, dark }: LayoutProps) {
+function Afternoon({ moment }: LayoutProps) {
   return (
     <>
       <Reveal>
@@ -95,7 +91,7 @@ function Afternoon({ moment, dark }: LayoutProps) {
       </Reveal>
       <div className="mt-10 grid gap-10 lg:mt-14 lg:grid-cols-2">
         <div>
-          <Intro moment={moment} dark={dark} />
+          <Intro moment={moment} />
         </div>
         <ServiceList moment={moment} className="content-start sm:grid-cols-2" />
       </div>
@@ -103,12 +99,12 @@ function Afternoon({ moment, dark }: LayoutProps) {
   )
 }
 
-/** Todo centrado: el título, la foto enmarcada por el fondo oscuro y los servicios debajo. */
-function Night({ moment, dark }: LayoutProps) {
+/** Todo centrado: el título, la foto enmarcada por el fondo y los servicios debajo. */
+function Night({ moment }: LayoutProps) {
   return (
     <div className="mx-auto max-w-5xl">
       <div className="flex flex-col items-center text-center">
-        <Intro moment={moment} dark={dark} />
+        <Intro moment={moment} />
       </div>
       <Reveal className="mt-10 lg:mt-14">
         <Photo
@@ -128,19 +124,14 @@ const layouts = { manana: Morning, tarde: Afternoon, noche: Night }
 /** Los servicios, contados de la mañana a la noche. El fondo acompaña la luz del día. */
 export function GuestDay() {
   const [ref, active] = useActiveSection<HTMLDivElement>('manana')
-  const dark = active === 'noche'
 
   return (
-    <div
-      ref={ref}
-      data-dark={dark || undefined}
-      className={cn('transition-colors duration-1000', backgrounds[active])}
-    >
+    <div ref={ref} className={cn('transition-colors duration-1000', backgrounds[active])}>
       {dayMoments.map((moment) => {
         const Layout = layouts[moment.id]
         return (
           <section key={moment.id} data-section={moment.id} className="px-gutter py-section">
-            <Layout moment={moment} dark={dark} />
+            <Layout moment={moment} />
           </section>
         )
       })}

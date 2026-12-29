@@ -10,7 +10,7 @@ const linkClass = 'inline-block py-1.5 underline-offset-4 hover:underline'
 function Column({ title, children }: { title: string; children: ReactNode }) {
   return (
     <div>
-      <h2 className="border-b-2 border-caramel pb-4 text-peach text-[1.875rem] leading-none font-normal tracking-normal">
+      <h2 className="border-b-2 border-caramel pb-4 text-[1.875rem] leading-none font-normal tracking-normal">
         {title}
       </h2>
       <ul className="mt-5 space-y-1 text-lg">{children}</ul>
@@ -28,7 +28,7 @@ function IconLink({ href, icon, children }: { href: string; icon: ReactNode; chi
         {...(external && { target: '_blank', rel: 'noreferrer' })}
         className="group inline-flex items-center gap-3 py-1.5"
       >
-        <span className="flex size-8 shrink-0 items-center justify-center rounded-full border border-caramel transition-colors duration-300 group-hover:border-aqua group-hover:bg-aqua group-hover:text-espresso">
+        <span className="flex size-8 shrink-0 items-center justify-center rounded-full border border-caramel transition-colors duration-300 group-hover:border-aqua group-hover:bg-aqua group-hover:text-ink">
           {icon}
         </span>
         <span className="wrap-anywhere underline-offset-4 group-hover:underline">{children}</span>
@@ -42,10 +42,7 @@ const iconProps = { 'aria-hidden': true, className: 'size-3.5', strokeWidth: 1.5
 
 export function Footer() {
   return (
-    <footer
-      data-dark
-      className="bg-espresso px-gutter pt-16 pb-24 text-white lg:px-[clamp(3rem,5.5vw,7rem)] lg:pt-20 lg:pb-8"
-    >
+    <footer className="bg-beige px-gutter pt-16 pb-24 text-ink lg:px-[clamp(3rem,5.5vw,7rem)] lg:pt-20 lg:pb-8">
       <div className="mx-auto max-w-[100rem]">
         <Logo className="mx-auto h-20 lg:h-24" />
 
@@ -83,7 +80,7 @@ export function Footer() {
           </Column>
         </div>
 
-        <p className="mt-16 border-t border-white/20 pt-7 text-center text-[0.9375rem] text-white/65">
+        <p className="mt-16 border-t border-caramel/50 pt-7 text-center text-[0.9375rem] text-ink/80">
           © {new Date().getFullYear()} {site.name}. Todos los derechos reservados.
         </p>
       </div>

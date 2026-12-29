@@ -11,10 +11,10 @@ const colors = [
   ['Blanco', 'bg-white'],
   ['Durazno', 'bg-peach'],
   ['Caramelo', 'bg-caramel'],
+  ['Coral', 'bg-coral'],
+  ['Beige', 'bg-beige'],
   ['Celeste', 'bg-aqua'],
-  ['Caramelo oscuro', 'bg-toffee'],
-  ['Marrón', 'bg-brown'],
-  ['Café', 'bg-espresso'],
+  ['Texto', 'bg-ink'],
 ]
 
 export default function StyleGuidePage() {
@@ -36,14 +36,14 @@ export default function StyleGuidePage() {
         <ul className="mt-12 grid grid-cols-2 gap-4 sm:grid-cols-4 lg:grid-cols-7">
           {colors.map(([name, className]) => (
             <li key={name}>
-              <div className={`aspect-square border border-brown/15 ${className}`} />
+              <div className={`aspect-square border border-ink/15 ${className}`} />
               <p className="mt-2 text-sm">{name}</p>
             </li>
           ))}
         </ul>
       </Section>
 
-      <Section tone="peach">
+      <Section tone="beige">
         <div className="space-y-12">
           <Heading size="display">
             Cabañas Vip, <em>a pasos</em> del mar
@@ -69,15 +69,12 @@ export default function StyleGuidePage() {
         </div>
       </Section>
 
-      <Section tone="dark">
+      <Section tone="beige">
         <Heading>
-          Sobre <em>oscuro</em>
+          Sobre <em>beige</em>
         </Heading>
         <div className="mt-12 flex flex-wrap gap-4">
           <Button variant="light">Reservar</Button>
-          <Button variant="outline-light" arrow>
-            Ver servicios
-          </Button>
         </div>
       </Section>
 
@@ -90,7 +87,7 @@ export default function StyleGuidePage() {
         </div>
       </Section>
 
-      <Section tone="peach">
+      <Section tone="beige">
         <Heading eyebrow="Reservas">Formulario</Heading>
         <form
           className="mt-12 grid max-w-4xl gap-8 sm:grid-cols-2"

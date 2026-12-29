@@ -9,16 +9,17 @@
   /* Paleta: blanco (de Tailwind), durazno y caramelo; celeste para acentos */
   --color-peach: #fadab0;
   --color-caramel: #c5955d;
-  --color-aqua: #5ce1e6;
+  --color-aqua: #b4eff1;
 
-  /* Versiones claras, para fondos */
+  /* Tonos de la misma gama */
   --color-peach-light: #fff4e5;
-  --color-aqua-light: #dff8f9;
+  --color-aqua-light: #eefbfb;
+  --color-beige: #f8e6c9;
+  --color-coral: #f2ae76;
+  --color-toffee: #a66c33;
 
-  /* Versiones oscuras del caramelo, para textos y fondos oscuros */
-  --color-toffee: #8c5a26;
-  --color-brown: #5a3e26;
-  --color-espresso: #2f1e11;
+  --color-ink: #4a403a; /* Textos */
+  --color-shade: #2a2420; /* Sombra sobre las fotos, para leer el texto */
 
   /* Solo para el mapa */
   --color-leaf: #dcebc4;
@@ -45,12 +46,14 @@
   --spacing-section: clamp(5rem, 3.4rem + 6.6vw, 10rem);
   --spacing-header: 5.25rem;
 
+  --text-shadow-soft: 0 1px 3px rgb(166 108 51 / 0.6);
+
   --ease-soft: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @layer base {
   body {
-    @apply bg-white font-sans text-body text-brown antialiased;
+    @apply bg-white font-sans text-body text-ink antialiased;
   }
 
   h1,

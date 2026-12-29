@@ -6,7 +6,7 @@ const tones = {
   peach: 'bg-peach',
   caramel: 'bg-caramel',
   aqua: 'bg-aqua-light',
-  brown: 'bg-brown',
+  beige: 'bg-beige',
 }
 
 export type MediaTone = keyof typeof tones

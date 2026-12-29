@@ -2,9 +2,8 @@ import type { ReactNode } from 'react'
 import { cn } from '@/lib/cn'
 
 const tones = {
-  white: 'bg-white text-brown',
-  peach: 'bg-peach-light text-brown',
-  dark: 'bg-espresso text-white',
+  white: 'bg-white text-ink',
+  beige: 'bg-beige text-ink',
 }
 
 interface SectionProps {
@@ -16,11 +15,7 @@ interface SectionProps {
 
 export function Section({ tone = 'white', id, className, children }: SectionProps) {
   return (
-    <section
-      id={id}
-      data-dark={tone === 'dark' || undefined}
-      className={cn('px-gutter py-section', tones[tone], className)}
-    >
+    <section id={id} className={cn('px-gutter py-section', tones[tone], className)}>
       <div className="mx-auto max-w-[100rem]">{children}</div>
     </section>
   )

@@ -126,13 +126,13 @@ export function RouteMap({ className, children }: { className?: string; children
                 transform={`translate(${x} ${y}) rotate(${angle})`}
                 className={cn(name === 'Ruta 11' && 'hidden lg:block')}
               >
-                <text textAnchor="middle" fontSize={15} className={cn('fill-brown', readable)}>
+                <text textAnchor="middle" fontSize={15} className={cn('fill-ink', readable)}>
                   {name}
                 </text>
               </g>
             ))}
             <g transform="translate(655 240)" className="hidden lg:block">
-              <text textAnchor="middle" className="fill-brown font-hand text-[32px]">
+              <text textAnchor="middle" className="fill-ink font-hand text-[32px]">
                 Mar Argentino
               </text>
             </g>
@@ -160,7 +160,7 @@ export function RouteMap({ className, children }: { className?: string; children
           <g transform={`translate(${start.x} ${start.y})`}>
             <g className={readable}>
               <g data-home>
-                <circle r={38} className="fill-brown stroke-white" strokeWidth={4} />
+                <circle r={38} className="fill-coral stroke-white" strokeWidth={4} />
                 <image href={logoUrl} x={-25} y={-20} width={50} height={37} />
               </g>
             </g>
@@ -169,8 +169,8 @@ export function RouteMap({ className, children }: { className?: string; children
             <g className={readable}>
               <g data-beach>
                 <circle r={30} className="fill-aqua stroke-white" strokeWidth={4} />
-                <Waves x={-15} y={-15} width={30} height={30} strokeWidth={1.5} className="text-espresso" />
-                <text y={64} textAnchor="middle" className="fill-espresso font-hand text-[25px]">
+                <Waves x={-15} y={-15} width={30} height={30} strokeWidth={1.5} className="text-ink" />
+                <text y={64} textAnchor="middle" className="fill-ink font-hand text-[25px]">
                   La playa
                 </text>
               </g>
@@ -185,7 +185,7 @@ export function RouteMap({ className, children }: { className?: string; children
           href="https://www.openstreetmap.org/copyright"
           target="_blank"
           rel="noreferrer"
-          className="absolute bottom-3 left-3 text-xs text-brown underline-offset-2 hover:underline lg:right-3 lg:left-auto"
+          className="absolute bottom-3 left-3 text-xs text-ink underline-offset-2 hover:underline lg:right-3 lg:left-auto"
         >
           © OpenStreetMap
         </a>
