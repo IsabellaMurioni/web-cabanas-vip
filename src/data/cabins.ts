@@ -36,6 +36,10 @@ const photosFor4 = [
   cabinPhoto('Camas individuales · Hawai', 'hawai/camas', 'Dos camas individuales vistas desde la escalera'),
   cabinPhoto('Cocina · Hawai', 'hawai/cocina', 'Cocina con mesada, microondas y horno'),
   cabinPhoto('Baño · Hawai', 'hawai/bano', 'Baño con ducha y lavatorio'),
+  cabinPhoto('Dormitorio · Ibiza', 'ibiza/dormitorio', 'Cama matrimonial bajo techo de madera'),
+  cabinPhoto('Camas individuales · Ibiza', 'ibiza/camas', 'Dos camas individuales en la planta baja'),
+  cabinPhoto('Comedor · Ibiza', 'ibiza/comedor', 'Mesa de madera junto a la ventana'),
+  cabinPhoto('Cocina · Ibiza', 'ibiza/cocina', 'Cocina con horno, pava eléctrica y microondas'),
   cabinPhoto('Entrada · Acapulco', 'acapulco/entrada', 'Puerta de entrada con el cartel de Acapulco'),
 ]
 
