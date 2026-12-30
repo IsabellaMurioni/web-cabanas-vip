@@ -15,7 +15,7 @@ export const dayMoments: DayMoment[] = [
       },
       { title: 'Limpieza diaria', description: 'Servicio de mucama todos los días.' },
     ],
-    media: [media.cocina, media.dormitorio],
+    media: [media.jugo, media.desayuno, media.dormitorio, media.comedor],
   },
   {
     id: 'tarde',
@@ -25,7 +25,7 @@ export const dayMoments: DayMoment[] = [
       { title: 'Pileta con solárium', description: 'Área de descanso con reposeras.' },
       { title: 'Sector de juegos', description: 'Área recreativa para los más chicos.' },
     ],
-    media: [media.piletaDesdeArriba],
+    media: [media.piletaDesdeArriba, media.solarium, media.hamacas],
   },
   {
     id: 'noche',
@@ -35,7 +35,7 @@ export const dayMoments: DayMoment[] = [
       { title: 'Quincho con parrillas', description: 'Espacio cubierto con parrilla y mesa para reunirse.' },
       { title: 'TV por cable', description: 'En tu cabaña, para terminar el día.' },
     ],
-    media: [media.quincho],
+    media: [media.picada, media.jardinDeNoche, media.quincho, media.cascada],
   },
 ]
 

@@ -1,32 +1,24 @@
+import { Carousel } from '@/components/ui/Carousel'
 import { HandTitle } from '@/components/ui/HandTitle'
 import { Heading } from '@/components/ui/Heading'
-import { MediaSlot, type MediaTone } from '@/components/ui/MediaSlot'
 import { Reveal } from '@/components/ui/Reveal'
 import { dayMoments } from '@/data/services'
 import { useActiveSection } from '@/hooks/useActiveSection'
+import { useNavbarColor } from '@/hooks/useNavbarColor'
 import { cn } from '@/lib/cn'
 import type { DayMoment } from '@/types'
 import { AlwaysIncluded } from './AlwaysIncluded'
 
-const backgrounds: Record<string, string> = {
-  manana: 'bg-cream text-bark',
-  tarde: 'bg-mist text-bark',
-  noche: 'bg-sand text-bark',
-  incluido: 'bg-white text-bark',
+/** Color de la página y de la barra en cada momento. La barra va un tono más marcada. */
+const moods = {
+  manana: { page: 'bg-cream', navbar: 'var(--color-butter)' },
+  tarde: { page: 'bg-mist', navbar: 'var(--color-aqua)' },
+  noche: { page: 'bg-sand', navbar: 'var(--color-dune)' },
+  incluido: { page: 'bg-white', navbar: 'var(--color-butter)' },
 }
 
 interface LayoutProps {
   moment: DayMoment
-}
-
-function Photo({
-  moment,
-  index = 0,
-  tone,
-  sizes,
-  className,
-}: LayoutProps & { index?: number; tone: MediaTone; sizes?: string; className?: string }) {
-  return <MediaSlot tone={tone} media={moment.media[index]} sizes={sizes} className={className} />
 }
 
 function Intro({ moment }: LayoutProps) {
@@ -53,7 +45,7 @@ function ServiceList({ moment, className }: LayoutProps & { className?: string }
   )
 }
 
-/** Texto a la izquierda; dos fotos escalonadas a la derecha. */
+/** Texto a la izquierda; las fotos a la derecha. */
 function Morning({ moment }: LayoutProps) {
   return (
     <div className="grid gap-12 lg:grid-cols-12 lg:gap-x-10">
@@ -63,19 +55,12 @@ function Morning({ moment }: LayoutProps) {
         </div>
         <ServiceList moment={moment} />
       </div>
-      <Reveal className="grid grid-cols-5 items-end gap-3 sm:gap-5 lg:col-span-7 lg:col-start-6">
-        <Photo
-          moment={moment}
-          tone="sand"
-          sizes="(min-width: 1024px) 35vw, 60vw"
-          className="col-span-3 aspect-[3/4]"
-        />
-        <Photo
-          moment={moment}
-          index={1}
-          tone="sand"
-          sizes="(min-width: 1024px) 23vw, 40vw"
-          className="col-span-2 aspect-[3/4]"
+      <Reveal className="lg:col-span-7 lg:col-start-6">
+        <Carousel
+          items={moment.media}
+          label={moment.title}
+          sizes="(min-width: 1024px) 58vw, 100vw"
+          className="aspect-[4/3]"
         />
       </Reveal>
     </div>
@@ -87,7 +72,11 @@ function Afternoon({ moment }: LayoutProps) {
   return (
     <>
       <Reveal>
-        <Photo moment={moment} tone="sand" className="aspect-[4/3] lg:aspect-auto lg:h-[min(56svh,40rem)]" />
+        <Carousel
+          items={moment.media}
+          label={moment.title}
+          className="aspect-[4/3] lg:aspect-auto lg:h-[min(72svh,46rem)]"
+        />
       </Reveal>
       <div className="mt-10 grid gap-10 lg:mt-14 lg:grid-cols-2">
         <div>
@@ -107,11 +96,11 @@ function Night({ moment }: LayoutProps) {
         <Intro moment={moment} />
       </div>
       <Reveal className="mt-10 lg:mt-14">
-        <Photo
-          moment={moment}
-          tone="sand"
+        <Carousel
+          items={moment.media}
+          label={moment.title}
           sizes="(min-width: 1024px) 64rem, 100vw"
-          className="aspect-[4/3] lg:aspect-auto lg:h-[min(56svh,38rem)]"
+          className="aspect-[4/3] lg:aspect-auto lg:h-[min(68svh,42rem)]"
         />
       </Reveal>
       <ServiceList moment={moment} className="mt-10 sm:grid-cols-2 lg:mt-14 lg:gap-x-10" />
@@ -121,12 +110,15 @@ function Night({ moment }: LayoutProps) {
 
 const layouts = { manana: Morning, tarde: Afternoon, noche: Night }
 
-/** Los servicios, contados de la mañana a la noche. El fondo acompaña la luz del día. */
+/** Los servicios, contados de la mañana a la noche. El fondo y la barra acompañan la luz del día. */
 export function GuestDay() {
   const [ref, active] = useActiveSection<HTMLDivElement>('manana')
 
+  const mood = moods[active as keyof typeof moods]
+  useNavbarColor(mood.navbar)
+
   return (
-    <div ref={ref} className={cn('transition-colors duration-1000', backgrounds[active])}>
+    <div ref={ref} className={cn('transition-colors duration-1000', mood.page)}>
       {dayMoments.map((moment) => {
         const Layout = layouts[moment.id]
         return (

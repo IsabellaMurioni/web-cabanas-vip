@@ -22,11 +22,13 @@ interface MediaSlotProps {
   sizes?: string
   /** Para la foto de portada: se carga antes que el resto. */
   priority?: boolean
+  /** En falso, el video queda en pausa. */
+  active?: boolean
   className?: string
 }
 
-function AmbientVideo({ media, className }: { media: Media; className: string }) {
-  const ref = useAmbientVideo()
+function AmbientVideo({ media, active, className }: { media: Media; active: boolean; className: string }) {
+  const ref = useAmbientVideo(active)
 
   return (
     <video
@@ -54,12 +56,13 @@ export function MediaSlot({
   fit = 'cover',
   sizes = '100vw',
   priority = false,
+  active = true,
   className,
 }: MediaSlotProps) {
   if (!media) return <div aria-hidden className={cn('w-full', tones[tone], className)} />
 
   const classes = cn('w-full', tones[tone], fit === 'cover' ? 'object-cover' : 'object-contain', className)
-  if (media.video) return <AmbientVideo media={media} className={classes} />
+  if (media.video) return <AmbientVideo media={media} active={active} className={classes} />
 
   return (
     <img

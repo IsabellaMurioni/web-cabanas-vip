@@ -11,13 +11,16 @@ function savesData() {
 /**
  * Reproduce un video solo mientras está en pantalla: así no se descarga antes de tiempo.
  * Queda la foto fija si la persona pidió menos movimiento o ahorra datos.
+ * Con `active` en falso (un video tapado dentro de un carrusel) queda en pausa, y al volver empieza de nuevo.
  */
-export function useAmbientVideo() {
+export function useAmbientVideo(active = true) {
   const ref = useRef<HTMLVideoElement>(null)
 
   useEffect(() => {
     const element = ref.current
-    if (!element || savesData()) return
+    if (!element || !active || savesData()) return
+
+    if (element.currentTime > 0) element.currentTime = 0
 
     const reducedMotion = window.matchMedia(REDUCED_MOTION)
     let visible = false
@@ -41,8 +44,9 @@ export function useAmbientVideo() {
     return () => {
       observer.disconnect()
       reducedMotion.removeEventListener('change', update)
+      element.pause()
     }
-  }, [])
+  }, [active])
 
   return ref
 }

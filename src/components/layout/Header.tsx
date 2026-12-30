@@ -15,7 +15,7 @@ const subItems = navItems.find((item) => item.children)?.children ?? []
 const linkClass =
   'relative py-2 text-lg font-medium after:absolute after:inset-x-0 after:bottom-1 after:h-0.5 after:origin-left after:scale-x-0 after:bg-(--underline) after:transition-transform after:duration-500 after:ease-soft hover:after:scale-x-100 aria-[current=page]:after:scale-x-100'
 
-/** Transparente sobre la portada; al bajar o abrir el submenú, amarillo pastel. */
+/** Transparente sobre la portada; al bajar o abrir el submenú, amarillo pastel. Una página puede cambiarle el color con `useNavbarColor`. */
 export function Header() {
   const scrolled = useScrolled()
   const [menuOpen, setMenuOpen] = useState(false)
@@ -40,7 +40,7 @@ export function Header() {
       <div
         aria-hidden
         className={cn(
-          'absolute inset-0 -z-10 bg-butter origin-top transition-[scale] duration-500 ease-soft',
+          'absolute inset-0 -z-10 origin-top bg-(--navbar,var(--color-butter)) [transition:scale_500ms_var(--ease-soft),background-color_1000ms]',
           solid ? 'scale-y-100' : 'scale-y-0',
         )}
       />
