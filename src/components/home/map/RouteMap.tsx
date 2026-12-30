@@ -138,14 +138,14 @@ export function RouteMap({ className, children }: { className?: string; children
             </g>
           </g>
 
-          {/* Recorrido: borde blanco, sombra suave y trazo. */}
+          {/* Recorrido: sombra suave, borde marrón y trazo amarillo. */}
           <path {...routeLine} data-draw className="stroke-earth/15 [stroke-width:56] lg:[stroke-width:32]" />
-          <path {...routeLine} data-draw className="stroke-white [stroke-width:26] lg:[stroke-width:15]" />
+          <path {...routeLine} data-draw className="stroke-earth [stroke-width:23] lg:[stroke-width:13]" />
           <path
             {...routeLine}
             data-draw
             data-route
-            className="stroke-earth [stroke-width:15] lg:[stroke-width:8.5]"
+            className="stroke-sun [stroke-width:16] lg:[stroke-width:9]"
           />
           <BlockStops />
 
@@ -205,7 +205,7 @@ function BlockStops() {
         strokeLinecap="round"
         strokeDasharray="0.0001 2"
         strokeDashoffset={-stop}
-        className="stroke-white transition-opacity duration-300 [stroke-width:9] lg:[stroke-width:5]"
+        className="stroke-earth transition-opacity duration-300 [stroke-width:9] lg:[stroke-width:5]"
       />
     ))
 }

@@ -10,7 +10,7 @@ const linkClass = 'inline-block py-1.5 underline-offset-4 hover:underline'
 function Column({ title, children }: { title: string; children: ReactNode }) {
   return (
     <div>
-      <h2 className="border-b border-earth/40 pb-4 text-[1.875rem] leading-none font-normal tracking-normal">
+      <h2 className="border-b border-white/40 pb-4 text-[1.875rem] leading-none font-normal tracking-normal">
         {title}
       </h2>
       <ul className="mt-5 space-y-1 text-lg">{children}</ul>
@@ -42,7 +42,7 @@ const iconProps = { 'aria-hidden': true, className: 'size-3.5', strokeWidth: 1.5
 
 export function Footer() {
   return (
-    <footer className="bg-aqua px-gutter pt-16 pb-24 text-bark lg:px-[clamp(3rem,5.5vw,7rem)] lg:pt-20 lg:pb-8">
+    <footer className="bg-earth px-gutter pt-16 pb-24 text-white lg:px-[clamp(3rem,5.5vw,7rem)] lg:pt-20 lg:pb-8">
       <div className="mx-auto max-w-[100rem]">
         <Logo className="mx-auto h-20 lg:h-24" />
 
@@ -80,7 +80,7 @@ export function Footer() {
           </Column>
         </div>
 
-        <p className="mt-16 border-t border-earth/25 pt-7 text-center text-[0.9375rem] text-bark/85">
+        <p className="mt-16 border-t border-white/25 pt-7 text-center text-[0.9375rem] text-white/90">
           © {new Date().getFullYear()} {site.name}. Todos los derechos reservados.
         </p>
       </div>
