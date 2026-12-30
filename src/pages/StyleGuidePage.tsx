@@ -11,11 +11,12 @@ const colors = [
   ['Blanco', 'bg-white'],
   ['Sol suave', 'bg-cream'],
   ['Amarillo pastel', 'bg-sun'],
+  ['Amarillo clarito', 'bg-butter'],
   ['Beige', 'bg-sand'],
   ['Turquesa suave', 'bg-mist'],
   ['Turquesa', 'bg-aqua'],
-  ['Marrón tierra', 'bg-earth'],
-  ['Texto', 'bg-bark'],
+  ['Marrón', 'bg-earth'],
+  ['Marrón oscuro', 'bg-bark'],
 ]
 
 export default function StyleGuidePage() {

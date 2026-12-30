@@ -27,7 +27,7 @@ export function MobileMenu({ open, onClose }: MobileMenuProps) {
       ref={ref}
       aria-label="Menú"
       onCancel={onClose}
-      className="h-dvh max-h-none w-full max-w-none bg-sand text-bark opacity-0 transition-opacity duration-300 open:opacity-100 starting:open:opacity-0"
+      className="h-dvh max-h-none w-full max-w-none bg-butter text-bark opacity-0 transition-opacity duration-300 open:opacity-100 starting:open:opacity-0"
     >
       <div className="flex min-h-full flex-col px-gutter pb-8">
         <div className="grid h-header shrink-0 grid-cols-[1fr_auto_1fr] items-center">

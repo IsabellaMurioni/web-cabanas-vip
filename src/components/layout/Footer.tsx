@@ -18,7 +18,7 @@ function Column({ title, children }: { title: string; children: ReactNode }) {
   )
 }
 
-/** Enlace con su ícono dentro de un círculo fino. */
+/** Enlace con su ícono al lado. */
 function IconLink({ href, icon, children }: { href: string; icon: ReactNode; children: ReactNode }) {
   const external = href.startsWith('http')
   return (
@@ -28,9 +28,7 @@ function IconLink({ href, icon, children }: { href: string; icon: ReactNode; chi
         {...(external && { target: '_blank', rel: 'noreferrer' })}
         className="group inline-flex items-center gap-3 py-1.5"
       >
-        <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-white text-earth transition-colors duration-300 group-hover:bg-sun group-hover:text-bark">
-          {icon}
-        </span>
+        <span className="shrink-0 transition-colors duration-300 group-hover:text-sun">{icon}</span>
         <span className="wrap-anywhere underline-offset-4 group-hover:underline">{children}</span>
       </a>
     </li>
@@ -38,11 +36,11 @@ function IconLink({ href, icon, children }: { href: string; icon: ReactNode; chi
 }
 
 const [emailUser, emailDomain] = site.email.split('@')
-const iconProps = { 'aria-hidden': true, className: 'size-3.5', strokeWidth: 1.5 }
+const iconProps = { 'aria-hidden': true, className: 'size-5', strokeWidth: 1.5 }
 
 export function Footer() {
   return (
-    <footer className="bg-earth px-gutter pt-16 pb-24 text-white lg:px-[clamp(3rem,5.5vw,7rem)] lg:pt-20 lg:pb-8">
+    <footer className="bg-bark px-gutter pt-16 pb-24 text-white lg:px-[clamp(3rem,5.5vw,7rem)] lg:pt-20 lg:pb-8">
       <div className="mx-auto max-w-[100rem]">
         <Logo className="mx-auto h-20 lg:h-24" />
 
@@ -73,7 +71,7 @@ export function Footer() {
 
           <Column title="Seguinos">
             {socials.map(({ network, label, url }) => (
-              <IconLink key={network} href={url} icon={<SocialIcon network={network} className="size-3.5" />}>
+              <IconLink key={network} href={url} icon={<SocialIcon network={network} className="size-5" />}>
                 {label}
               </IconLink>
             ))}

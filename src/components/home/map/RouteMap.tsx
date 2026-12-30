@@ -1,4 +1,3 @@
-import { Waves } from 'lucide-react'
 import type { ReactNode } from 'react'
 import logoUrl from '@/assets/logo/logo.svg'
 import { useAnimation } from '@/hooks/useAnimation'
@@ -99,6 +98,10 @@ export function RouteMap({ className, children }: { className?: string; children
               <circle cx="3" cy="4" r="1.1" className="fill-caramel" />
               <circle cx="10" cy="10" r="0.9" className="fill-caramel/70" />
             </pattern>
+            {/* El logo es blanco: como máscara, toma el color de la marca. */}
+            <mask id="home">
+              <image href={logoUrl} x={12} y={-66} width={80} height={58.5} />
+            </mask>
           </defs>
 
           <path d={blocks} fillRule="evenodd" className="fill-sand/60" />
@@ -138,44 +141,34 @@ export function RouteMap({ className, children }: { className?: string; children
             </g>
           </g>
 
-          {/* Recorrido: sombra suave, borde marrón y trazo amarillo. */}
-          <path {...routeLine} data-draw className="stroke-earth/15 [stroke-width:56] lg:[stroke-width:32]" />
-          <path {...routeLine} data-draw className="stroke-earth [stroke-width:23] lg:[stroke-width:13]" />
+          {/* Recorrido: borde blanco y trazo turquesa. */}
+          <path {...routeLine} data-draw className="stroke-white [stroke-width:26] lg:[stroke-width:15]" />
           <path
             {...routeLine}
             data-draw
             data-route
-            className="stroke-sun [stroke-width:16] lg:[stroke-width:9]"
+            className="stroke-route [stroke-width:16] lg:[stroke-width:9]"
           />
           <BlockStops />
 
           <g data-walker opacity={0} className="motion-safe:opacity-100">
-            <circle r={11} strokeWidth={4} className={cn('fill-white stroke-earth', readable)} />
+            <circle r={11} strokeWidth={4} className={cn('fill-white stroke-route', readable)} />
           </g>
 
-          <g transform={`translate(${start.x} ${start.y})`}>
-            <g className={readable}>
-              <g data-home>
-                <circle r={38} className="fill-earth stroke-white" strokeWidth={4} />
-                <image href={logoUrl} x={-25} y={-20} width={50} height={37} />
-              </g>
+          <Place point={start} name="Cabañas Vip" labelX={100} labelY={-24} labelAnchor="start">
+            <g data-home>
+              <rect x={12} y={-66} width={80} height={58.5} mask="url(#home)" className="fill-bark" />
             </g>
-          </g>
-          <g transform={`translate(${end.x} ${end.y})`}>
-            <g className={readable}>
-              <g data-beach>
-                <circle r={30} className="fill-white stroke-earth" strokeWidth={4} />
-                <Waves x={-15} y={-15} width={30} height={30} strokeWidth={1.5} className="text-earth" />
-                <text y={64} textAnchor="middle" className="fill-bark font-hand text-[25px]">
-                  La playa
-                </text>
-              </g>
+          </Place>
+          <Place point={end} name="La playa" labelX={0} labelY={42} labelAnchor="middle">
+            <g data-beach>
+              <Parasol />
             </g>
-          </g>
+          </Place>
         </svg>
 
         {/* El mapa se funde con el fondo blanco de la sección. */}
-        <div className="pointer-events-none absolute inset-x-0 top-0 h-20 bg-linear-to-b from-white to-transparent" />
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-10 lg:h-20 bg-linear-to-b from-white to-transparent" />
         <div className="pointer-events-none absolute inset-y-0 left-0 hidden w-48 bg-linear-to-r from-white to-transparent lg:block" />
         <a
           href="https://www.openstreetmap.org/copyright"
@@ -188,6 +181,46 @@ export function RouteMap({ className, children }: { className?: string; children
       </div>
       {children}
     </div>
+  )
+}
+
+interface PlaceProps {
+  point: { x: number; y: number }
+  name: string
+  labelX: number
+  labelY: number
+  labelAnchor: 'start' | 'middle'
+  children: ReactNode
+}
+
+/** Punta del recorrido: un punto, su dibujo apoyado encima y el nombre. */
+function Place({ point, name, labelX, labelY, labelAnchor, children }: PlaceProps) {
+  return (
+    <g transform={`translate(${point.x} ${point.y})`}>
+      <g className={readable}>
+        <circle r={8} strokeWidth={4} className="fill-white stroke-route" />
+        {children}
+        <text x={labelX} y={labelY} textAnchor={labelAnchor} className="fill-bark font-hand text-[25px]">
+          {name}
+        </text>
+      </g>
+    </g>
+  )
+}
+
+/** Sombrilla de playa, con el pie en el origen. */
+function Parasol() {
+  return (
+    <g transform="translate(2 -9) rotate(10)" strokeWidth={2.5} strokeLinejoin="round" strokeLinecap="round">
+      <path d="M0-38V0" className="stroke-bark" />
+      <path d="M-38-36a38 34 0 0 1 76 0z" className="fill-white" />
+      <path d="M-38-36Q-34-64 0-70Q-19-58-19-36zM0-70Q19-58 19-36H0z" className="fill-route" />
+      <path
+        d="M-38-36a38 34 0 0 1 76 0zM0-70Q-19-58-19-36M0-70V-36M0-70Q19-58 19-36M0-70v-5"
+        fill="none"
+        className="stroke-bark"
+      />
+    </g>
   )
 }
 
@@ -205,7 +238,7 @@ function BlockStops() {
         strokeLinecap="round"
         strokeDasharray="0.0001 2"
         strokeDashoffset={-stop}
-        className="stroke-earth transition-opacity duration-300 [stroke-width:9] lg:[stroke-width:5]"
+        className="stroke-white transition-opacity duration-300 [stroke-width:9] lg:[stroke-width:5]"
       />
     ))
 }

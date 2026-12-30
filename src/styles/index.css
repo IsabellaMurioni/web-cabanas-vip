@@ -7,18 +7,20 @@
 
 @theme {
   /* Paleta de playa: blanco (de Tailwind) de base, con sol, arena y mar en los fondos.
-     El marrón tierra queda para textos, botones y pie de página. */
+     El marrón queda para textos, botones y pie de página. */
   --color-cream: #fff8e6; /* Sol suave: fondos */
   --color-sun: #fbe7a6; /* Amarillo pastel: acentos */
-  --color-sand: #f3e7d3; /* Beige: barra y fondos */
+  --color-butter: #fdf1c7; /* Amarillo pastel clarito: barra y menú */
+  --color-sand: #f3e7d3; /* Beige: fondos */
   --color-mist: #e8f7f8; /* Turquesa muy suave: fondos */
   --color-aqua: #cbedf0; /* Turquesa clarito: mar y acentos */
   --color-caramel: #c5955d; /* Líneas finas */
-  --color-earth: #8b5a3c; /* Marrón tierra: botones, pie de página y títulos manuscritos */
-  --color-bark: #4a3427; /* Textos */
+  --color-earth: #5e3f2d; /* Marrón: títulos manuscritos, íconos y botones al pasar el mouse */
+  --color-bark: #35241b; /* Marrón oscuro: textos, botones y pie de página */
   --color-shade: #3a2618; /* Sombra sobre las fotos, para leer el texto */
 
   /* Solo para el mapa */
+  --color-route: #12aab4;
   --color-leaf: #dfecc6;
 
   /* Tipografías */
