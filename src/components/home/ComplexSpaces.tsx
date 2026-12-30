@@ -32,7 +32,7 @@ export function ComplexSpaces() {
         <MediaSlot media={media.complejo} className="h-full" />
       </div>
 
-      <div className="bg-ivory pt-12 pb-section lg:pt-20">
+      <div className="bg-cream pt-12 pb-section lg:pt-20">
         <div className="mx-auto max-w-[106rem] px-gutter">
           <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
             <Heading eyebrow="Para compartir">

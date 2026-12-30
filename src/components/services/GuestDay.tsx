@@ -9,16 +9,14 @@ import type { DayMoment } from '@/types'
 import { AlwaysIncluded } from './AlwaysIncluded'
 
 const backgrounds: Record<string, string> = {
-  manana: 'bg-white text-espresso',
-  tarde: 'bg-ivory text-espresso',
-  noche: 'bg-espresso text-white',
-  incluido: 'bg-white text-espresso',
+  manana: 'bg-cream text-bark',
+  tarde: 'bg-mist text-bark',
+  noche: 'bg-sand text-bark',
+  incluido: 'bg-white text-bark',
 }
 
 interface LayoutProps {
   moment: DayMoment
-  /** El fondo está oscuro en este momento. */
-  dark: boolean
 }
 
 function Photo({
@@ -27,16 +25,14 @@ function Photo({
   tone,
   sizes,
   className,
-}: Pick<LayoutProps, 'moment'> & { index?: number; tone: MediaTone; sizes?: string; className?: string }) {
+}: LayoutProps & { index?: number; tone: MediaTone; sizes?: string; className?: string }) {
   return <MediaSlot tone={tone} media={moment.media[index]} sizes={sizes} className={className} />
 }
 
-function Intro({ moment, dark }: LayoutProps) {
+function Intro({ moment }: LayoutProps) {
   return (
     <>
-      <HandTitle as="h2" tone={dark ? 'honey' : 'clay'}>
-        {moment.title}
-      </HandTitle>
+      <HandTitle as="h2">{moment.title}</HandTitle>
       <Heading as="p" size="lead" className="mt-4 max-w-md lg:mt-6">
         {moment.phrase}
       </Heading>
@@ -44,7 +40,7 @@ function Intro({ moment, dark }: LayoutProps) {
   )
 }
 
-function ServiceList({ moment, className }: Pick<LayoutProps, 'moment'> & { className?: string }) {
+function ServiceList({ moment, className }: LayoutProps & { className?: string }) {
   return (
     <Reveal as="ul" className={cn('grid gap-8', className)}>
       {moment.services.map(({ title, description }) => (
@@ -58,12 +54,12 @@ function ServiceList({ moment, className }: Pick<LayoutProps, 'moment'> & { clas
 }
 
 /** Texto a la izquierda; dos fotos escalonadas a la derecha. */
-function Morning({ moment, dark }: LayoutProps) {
+function Morning({ moment }: LayoutProps) {
   return (
     <div className="grid gap-12 lg:grid-cols-12 lg:gap-x-10">
       <div className="flex flex-col justify-between gap-12 lg:col-span-4">
         <div>
-          <Intro moment={moment} dark={dark} />
+          <Intro moment={moment} />
         </div>
         <ServiceList moment={moment} />
       </div>
@@ -77,7 +73,7 @@ function Morning({ moment, dark }: LayoutProps) {
         <Photo
           moment={moment}
           index={1}
-          tone="caramel"
+          tone="sand"
           sizes="(min-width: 1024px) 23vw, 40vw"
           className="col-span-2 aspect-[3/4]"
         />
@@ -87,7 +83,7 @@ function Morning({ moment, dark }: LayoutProps) {
 }
 
 /** Una foto panorámica y el texto debajo, a lo ancho. */
-function Afternoon({ moment, dark }: LayoutProps) {
+function Afternoon({ moment }: LayoutProps) {
   return (
     <>
       <Reveal>
@@ -95,7 +91,7 @@ function Afternoon({ moment, dark }: LayoutProps) {
       </Reveal>
       <div className="mt-10 grid gap-10 lg:mt-14 lg:grid-cols-2">
         <div>
-          <Intro moment={moment} dark={dark} />
+          <Intro moment={moment} />
         </div>
         <ServiceList moment={moment} className="content-start sm:grid-cols-2" />
       </div>
@@ -103,17 +99,17 @@ function Afternoon({ moment, dark }: LayoutProps) {
   )
 }
 
-/** Todo centrado: el título, la foto enmarcada por el fondo oscuro y los servicios debajo. */
-function Night({ moment, dark }: LayoutProps) {
+/** Todo centrado: el título, la foto enmarcada por el fondo y los servicios debajo. */
+function Night({ moment }: LayoutProps) {
   return (
     <div className="mx-auto max-w-5xl">
       <div className="flex flex-col items-center text-center">
-        <Intro moment={moment} dark={dark} />
+        <Intro moment={moment} />
       </div>
       <Reveal className="mt-10 lg:mt-14">
         <Photo
           moment={moment}
-          tone="caramel"
+          tone="sand"
           sizes="(min-width: 1024px) 64rem, 100vw"
           className="aspect-[4/3] lg:aspect-auto lg:h-[min(56svh,38rem)]"
         />
@@ -135,7 +131,7 @@ export function GuestDay() {
         const Layout = layouts[moment.id]
         return (
           <section key={moment.id} data-section={moment.id} className="px-gutter py-section">
-            <Layout moment={moment} dark={active === 'noche'} />
+            <Layout moment={moment} />
           </section>
         )
       })}

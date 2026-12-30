@@ -6,6 +6,7 @@ import { Heading } from '@/components/ui/Heading'
 import { Reveal } from '@/components/ui/Reveal'
 import { Section } from '@/components/ui/Section'
 import { cabins } from '@/data/cabins'
+import { media } from '@/data/media'
 import { usePageMeta } from '@/hooks/usePageMeta'
 import { bedsLabel } from '@/lib/format'
 import type { Cabin } from '@/types'
@@ -30,6 +31,7 @@ function CabinDetail({ cabin }: { cabin: Cabin }) {
         size="full"
         eyebrow={cabin.kind === 'casa' ? 'Casa individual' : 'Cabaña'}
         title={cabin.name}
+        media={media.jardin}
       />
       <Section>
         <div className="grid gap-12 lg:grid-cols-2">
@@ -45,7 +47,7 @@ function CabinDetail({ cabin }: { cabin: Cabin }) {
             {facts.map(([label, value]) => (
               <div key={label} className="flex justify-between gap-6 border-b border-caramel/60 py-4">
                 <dt>{label}</dt>
-                <dd className="text-right text-espresso">{value}</dd>
+                <dd className="text-right text-bark">{value}</dd>
               </div>
             ))}
           </Reveal>

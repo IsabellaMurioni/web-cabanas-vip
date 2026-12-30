@@ -101,10 +101,10 @@ export function RouteMap({ className, children }: { className?: string; children
             </pattern>
           </defs>
 
-          <path d={blocks} fillRule="evenodd" className="fill-sand/50" />
+          <path d={blocks} fillRule="evenodd" className="fill-sand/60" />
           <path d={parks} fillRule="evenodd" className="fill-leaf" />
-          <path d={streams} fill="none" strokeWidth={6} strokeLinecap="round" className="stroke-sea" />
-          <path d={sea} className="fill-sea" />
+          <path d={streams} fill="none" strokeWidth={6} strokeLinecap="round" className="stroke-aqua" />
+          <path d={sea} className="fill-aqua" />
           {waves.map((wave, index) => (
             <path
               key={wave.length}
@@ -116,7 +116,7 @@ export function RouteMap({ className, children }: { className?: string; children
               opacity={0.75 - index * 0.13}
             />
           ))}
-          <path d={beach} className="fill-honey/60" />
+          <path d={beach} className="fill-sun" />
           <path d={beach} fill="url(#sand)" />
 
           <g aria-hidden className="font-sans">
@@ -126,37 +126,37 @@ export function RouteMap({ className, children }: { className?: string; children
                 transform={`translate(${x} ${y}) rotate(${angle})`}
                 className={cn(name === 'Ruta 11' && 'hidden lg:block')}
               >
-                <text textAnchor="middle" fontSize={15} className={cn('fill-espresso', readable)}>
+                <text textAnchor="middle" fontSize={15} className={cn('fill-bark', readable)}>
                   {name}
                 </text>
               </g>
             ))}
             <g transform="translate(655 240)" className="hidden lg:block">
-              <text textAnchor="middle" className="fill-espresso font-hand text-[32px]">
+              <text textAnchor="middle" className="fill-bark font-hand text-[32px]">
                 Mar Argentino
               </text>
             </g>
           </g>
 
           {/* Recorrido: borde blanco, sombra suave y trazo. */}
-          <path {...routeLine} data-draw className="stroke-clay/15 [stroke-width:56] lg:[stroke-width:32]" />
+          <path {...routeLine} data-draw className="stroke-earth/15 [stroke-width:56] lg:[stroke-width:32]" />
           <path {...routeLine} data-draw className="stroke-white [stroke-width:26] lg:[stroke-width:15]" />
           <path
             {...routeLine}
             data-draw
             data-route
-            className="stroke-clay [stroke-width:15] lg:[stroke-width:8.5]"
+            className="stroke-earth [stroke-width:15] lg:[stroke-width:8.5]"
           />
           <BlockStops />
 
           <g data-walker opacity={0} className="motion-safe:opacity-100">
-            <circle r={11} strokeWidth={4} className={cn('fill-white stroke-clay', readable)} />
+            <circle r={11} strokeWidth={4} className={cn('fill-white stroke-earth', readable)} />
           </g>
 
           <g transform={`translate(${start.x} ${start.y})`}>
             <g className={readable}>
               <g data-home>
-                <circle r={38} className="fill-brown stroke-white" strokeWidth={4} />
+                <circle r={38} className="fill-earth stroke-white" strokeWidth={4} />
                 <image href={logoUrl} x={-25} y={-20} width={50} height={37} />
               </g>
             </g>
@@ -164,9 +164,9 @@ export function RouteMap({ className, children }: { className?: string; children
           <g transform={`translate(${end.x} ${end.y})`}>
             <g className={readable}>
               <g data-beach>
-                <circle r={30} className="fill-clay stroke-white" strokeWidth={4} />
-                <Waves x={-15} y={-15} width={30} height={30} strokeWidth={1.5} className="text-white" />
-                <text y={64} textAnchor="middle" className="fill-espresso font-hand text-[25px]">
+                <circle r={30} className="fill-white stroke-earth" strokeWidth={4} />
+                <Waves x={-15} y={-15} width={30} height={30} strokeWidth={1.5} className="text-earth" />
+                <text y={64} textAnchor="middle" className="fill-bark font-hand text-[25px]">
                   La playa
                 </text>
               </g>
@@ -181,7 +181,7 @@ export function RouteMap({ className, children }: { className?: string; children
           href="https://www.openstreetmap.org/copyright"
           target="_blank"
           rel="noreferrer"
-          className="absolute bottom-3 left-3 text-xs text-espresso underline-offset-2 hover:underline lg:right-3 lg:left-auto"
+          className="absolute bottom-3 left-3 text-xs text-bark underline-offset-2 hover:underline lg:right-3 lg:left-auto"
         >
           © OpenStreetMap
         </a>

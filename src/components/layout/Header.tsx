@@ -15,7 +15,7 @@ const subItems = navItems.find((item) => item.children)?.children ?? []
 const linkClass =
   'relative py-2 text-lg font-medium after:absolute after:inset-x-0 after:bottom-1 after:h-0.5 after:origin-left after:scale-x-0 after:bg-(--underline) after:transition-transform after:duration-500 after:ease-soft hover:after:scale-x-100 aria-[current=page]:after:scale-x-100'
 
-/** Transparente sobre la portada; al bajar o abrir el submenú, marrón. */
+/** Transparente sobre la portada; al bajar o abrir el submenú, beige. */
 export function Header() {
   const scrolled = useScrolled()
   const [menuOpen, setMenuOpen] = useState(false)
@@ -30,15 +30,17 @@ export function Header() {
       onKeyDown={(event) => event.key === 'Escape' && closeSub()}
       onBlur={(event) => !event.currentTarget.contains(event.relatedTarget) && closeSub()}
       className={cn(
-        'fixed inset-x-0 top-0 z-40 border-b text-white transition-colors duration-500 [--underline:var(--color-honey)]',
-        solid ? 'border-white/10' : 'border-white/20',
+        'fixed inset-x-0 top-0 z-40 border-b transition-colors duration-500',
+        solid
+          ? 'border-earth/15 text-bark [--underline:var(--color-earth)]'
+          : 'border-white/20 text-white [--underline:var(--color-sun)]',
       )}
     >
       {/* El fondo baja como una cortina y crece junto con la barra. */}
       <div
         aria-hidden
         className={cn(
-          'absolute inset-0 -z-10 bg-espresso origin-top transition-[scale] duration-500 ease-soft',
+          'absolute inset-0 -z-10 bg-sand origin-top transition-[scale] duration-500 ease-soft',
           solid ? 'scale-y-100' : 'scale-y-0',
         )}
       />
@@ -98,7 +100,7 @@ export function Header() {
           </Link>
 
           <div className="hidden justify-self-end lg:block">
-            <ButtonLink to="/reserva" variant="light" className="px-7 text-lg!">
+            <ButtonLink to="/reserva" variant={solid ? 'light' : 'solid'} className="px-7 text-lg!">
               Reservar
             </ButtonLink>
           </div>

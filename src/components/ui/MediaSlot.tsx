@@ -4,9 +4,8 @@ import type { Media } from '@/types'
 
 const tones = {
   sand: 'bg-sand',
-  caramel: 'bg-caramel',
-  honey: 'bg-honey',
-  brown: 'bg-brown',
+  cream: 'bg-cream',
+  mist: 'bg-mist',
 }
 
 export type MediaTone = keyof typeof tones

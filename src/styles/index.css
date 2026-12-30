@@ -6,20 +6,20 @@
 @import 'lenis/dist/lenis.css';
 
 @theme {
-  /* Paleta: blanco (de Tailwind) de base y marrón de ancla.
-     El orden va de claro a oscuro. */
-  --color-ivory: #f8f4ee; /* Fondo alternado */
-  --color-sand: #e9ddcd; /* Superficies y espera de las fotos */
-  --color-honey: #e6c79f; /* Acento sobre marrón */
-  --color-caramel: #c5955d; /* Líneas; nunca texto sobre claro */
-  --color-clay: #96603a; /* Títulos manuscritos y acento sobre claro */
-  --color-brown: #5e3f2d; /* Botones */
-  --color-espresso: #35241b; /* Barra, pie de página y textos */
-  --color-shade: #1f1510; /* Sombra sobre las fotos, para leer el texto */
+  /* Paleta de playa: blanco (de Tailwind) de base, con sol, arena y mar en los fondos.
+     El marrón tierra queda para textos y botones, nunca como fondo grande. */
+  --color-cream: #fff8e6; /* Sol suave: fondos */
+  --color-sun: #fbe7a6; /* Amarillo pastel: acentos */
+  --color-sand: #f3e7d3; /* Beige: barra y fondos */
+  --color-mist: #e8f7f8; /* Turquesa muy suave: fondos */
+  --color-aqua: #cbedf0; /* Turquesa clarito: mar, pie de página y acentos */
+  --color-caramel: #c5955d; /* Líneas finas */
+  --color-earth: #8b5a3c; /* Marrón tierra: botones y títulos manuscritos */
+  --color-bark: #4a3427; /* Textos */
+  --color-shade: #3a2618; /* Sombra sobre las fotos, para leer el texto */
 
   /* Solo para el mapa */
-  --color-sea: #cfe3e2;
-  --color-leaf: #dde4cd;
+  --color-leaf: #dfecc6;
 
   /* Tipografías */
   --font-serif: 'Newsreader Variable', Georgia, serif;
@@ -48,7 +48,7 @@
 
 @layer base {
   body {
-    @apply bg-white font-sans text-body text-espresso antialiased;
+    @apply bg-white font-sans text-body text-bark antialiased;
   }
 
   h1,

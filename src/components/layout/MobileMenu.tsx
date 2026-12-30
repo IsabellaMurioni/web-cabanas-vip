@@ -27,7 +27,7 @@ export function MobileMenu({ open, onClose }: MobileMenuProps) {
       ref={ref}
       aria-label="Menú"
       onCancel={onClose}
-      className="h-dvh max-h-none w-full max-w-none bg-espresso text-white opacity-0 transition-opacity duration-300 open:opacity-100 starting:open:opacity-0"
+      className="h-dvh max-h-none w-full max-w-none bg-sand text-bark opacity-0 transition-opacity duration-300 open:opacity-100 starting:open:opacity-0"
     >
       <div className="flex min-h-full flex-col px-gutter pb-8">
         <div className="grid h-header shrink-0 grid-cols-[1fr_auto_1fr] items-center">
@@ -49,15 +49,15 @@ export function MobileMenu({ open, onClose }: MobileMenuProps) {
                 to={to}
                 end
                 onClick={onClose}
-                className="font-serif text-title font-light tracking-[-0.025em] aria-[current=page]:text-honey aria-[current=page]:italic"
+                className="font-serif text-title font-light tracking-[-0.025em] aria-[current=page]:text-earth aria-[current=page]:italic"
               >
                 {label}
               </NavLink>
               {children && (
-                <ul className="mt-3 border-l border-caramel pl-5">
+                <ul className="mt-3 border-l border-earth/40 pl-5">
                   {children.map((child) => (
                     <li key={child.to}>
-                      <Link to={child.to} onClick={onClose} className="block py-2 text-white/85">
+                      <Link to={child.to} onClick={onClose} className="block py-2 text-bark/90">
                         {child.label}
                       </Link>
                     </li>
@@ -69,7 +69,7 @@ export function MobileMenu({ open, onClose }: MobileMenuProps) {
         </nav>
 
         <div className="flex flex-col gap-5" onClick={onClose}>
-          <ButtonLink to="/reserva" variant="light" arrow>
+          <ButtonLink to="/reserva" arrow>
             Reservar
           </ButtonLink>
           <a href={whatsappUrl()} target="_blank" rel="noreferrer" className="py-2 text-center">

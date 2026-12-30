@@ -6,9 +6,9 @@ import { cn } from '@/lib/cn'
 type Variant = 'solid' | 'outline' | 'light'
 
 const variants: Record<Variant, string> = {
-  solid: 'border-brown bg-brown font-semibold text-white hover:border-clay hover:bg-clay',
-  outline: 'border-brown/50 font-medium text-brown hover:border-brown hover:bg-brown hover:text-white',
-  light: 'border-white bg-white font-semibold text-espresso hover:border-honey hover:bg-honey',
+  solid: 'border-earth bg-earth font-bold text-white hover:border-aqua hover:bg-aqua hover:text-bark',
+  outline: 'border-earth/60 font-medium text-bark hover:border-aqua hover:bg-aqua',
+  light: 'border-white bg-white font-bold text-earth hover:border-aqua hover:bg-aqua hover:text-bark',
 }
 
 interface StyleProps {

@@ -9,13 +9,13 @@ import { usePageMeta } from '@/hooks/usePageMeta'
 
 const colors = [
   ['Blanco', 'bg-white'],
-  ['Marfil', 'bg-ivory'],
-  ['Arena', 'bg-sand'],
-  ['Miel', 'bg-honey'],
-  ['Caramelo', 'bg-caramel'],
-  ['Arcilla', 'bg-clay'],
-  ['Marrón', 'bg-brown'],
-  ['Café', 'bg-espresso'],
+  ['Sol suave', 'bg-cream'],
+  ['Amarillo pastel', 'bg-sun'],
+  ['Beige', 'bg-sand'],
+  ['Turquesa suave', 'bg-mist'],
+  ['Turquesa', 'bg-aqua'],
+  ['Marrón tierra', 'bg-earth'],
+  ['Texto', 'bg-bark'],
 ]
 
 export default function StyleGuidePage() {
@@ -37,14 +37,14 @@ export default function StyleGuidePage() {
         <ul className="mt-12 grid grid-cols-2 gap-4 sm:grid-cols-4 lg:grid-cols-7">
           {colors.map(([name, className]) => (
             <li key={name}>
-              <div className={`aspect-square border border-espresso/15 ${className}`} />
+              <div className={`aspect-square border border-bark/15 ${className}`} />
               <p className="mt-2 text-sm">{name}</p>
             </li>
           ))}
         </ul>
       </Section>
 
-      <Section tone="ivory">
+      <Section tone="cream">
         <div className="space-y-12">
           <Heading size="display">
             Cabañas Vip, <em>a pasos</em> del mar
@@ -70,9 +70,9 @@ export default function StyleGuidePage() {
         </div>
       </Section>
 
-      <Section tone="dark">
+      <Section tone="aqua">
         <Heading>
-          Sobre <em>marrón</em>
+          Sobre <em>turquesa</em>
         </Heading>
         <div className="mt-12 flex flex-wrap gap-4">
           <Button variant="light">Reservar</Button>
@@ -88,7 +88,7 @@ export default function StyleGuidePage() {
         </div>
       </Section>
 
-      <Section tone="ivory">
+      <Section tone="cream">
         <Heading eyebrow="Reservas">Formulario</Heading>
         <form
           className="mt-12 grid max-w-4xl gap-8 sm:grid-cols-2"

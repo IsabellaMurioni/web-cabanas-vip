@@ -1,17 +1,14 @@
 import { useAnimation } from '@/hooks/useAnimation'
-import { cn } from '@/lib/cn'
 import { gsap } from '@/lib/gsap'
 import { handwrite } from '@/lib/handwrite'
 
 interface HandTitleProps {
   as?: 'h2' | 'h3'
-  /** `honey` va sobre fondo oscuro. */
-  tone?: 'clay' | 'honey'
   children: string
 }
 
 /** Título manuscrito: aparece de izquierda a derecha, como si se estuviera escribiendo. */
-export function HandTitle({ as: Tag = 'h3', tone = 'clay', children }: HandTitleProps) {
+export function HandTitle({ as: Tag = 'h3', children }: HandTitleProps) {
   const ref = useAnimation<HTMLHeadingElement>((title) => {
     gsap
       .timeline({ scrollTrigger: { trigger: title, start: 'clamp(top 85%)', once: true } })
@@ -19,13 +16,7 @@ export function HandTitle({ as: Tag = 'h3', tone = 'clay', children }: HandTitle
   })
 
   return (
-    <Tag
-      ref={ref}
-      className={cn(
-        'w-fit font-hand text-hand tracking-normal transition-colors duration-1000',
-        tone === 'honey' ? 'text-honey' : 'text-clay',
-      )}
-    >
+    <Tag ref={ref} className="w-fit font-hand text-hand tracking-normal text-earth">
       {children}
     </Tag>
   )

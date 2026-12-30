@@ -3,7 +3,7 @@ import { useId } from 'react'
 import { cn } from '@/lib/cn'
 
 const control =
-  'w-full rounded-none border-0 border-b border-espresso/50 bg-transparent py-3 text-body text-espresso transition-colors placeholder:text-espresso/70 hover:border-espresso focus:border-clay focus:outline-none focus-visible:shadow-[0_1px_0_0_var(--color-clay)]'
+  'w-full rounded-none border-0 border-b border-bark/50 bg-transparent py-3 text-body text-bark transition-colors placeholder:text-bark/70 hover:border-bark focus:border-earth focus:outline-none focus-visible:shadow-[0_1px_0_0_var(--color-earth)]'
 
 interface FieldProps {
   label: string
@@ -21,7 +21,7 @@ function Wrapper({
     <div className={className}>
       <label htmlFor={id} className="text-sm">
         {label}
-        {!required && <span className="text-espresso/80"> (opcional)</span>}
+        {!required && <span className="text-bark/80"> (opcional)</span>}
       </label>
       {children}
     </div>
