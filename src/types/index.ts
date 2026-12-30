@@ -13,12 +13,14 @@ export interface Media {
 /** Sin `media` se muestra un color liso en su lugar. */
 export interface Photo {
   label: string
+  /** Cabaña a la que corresponde, cuando un tipo reúne varias. */
+  unit?: string
   media?: Media
 }
 
 export interface Cabin {
   slug: string
-  /** Nombre visible. Se reemplaza por el nombre propio cuando esté confirmado. */
+  /** Nombre visible: las cabañas se agrupan por capacidad. */
   name: string
   kind: 'cabana' | 'casa'
   capacity: { min: number; max: number }

@@ -1,72 +1,130 @@
 import { photo } from './media'
 import type { Cabin, Photo } from '@/types'
 
-const cabinPhoto = (label: string, file: string, alt: string): Photo => ({
-  label,
-  media: photo(`cabanas/${file}`, alt),
-})
+/** Fotos de una cabaña: título, archivo y descripción. */
+function photosOf(
+  folder: string,
+  list: [label: string, file: string, alt: string][],
+  unit?: string,
+): Photo[] {
+  return list.map(([label, file, alt]) => ({
+    label: unit ? `${label} · ${unit}` : label,
+    unit,
+    media: photo(`cabanas/${folder}/${file}`, alt),
+  }))
+}
 
-/** Cada tipo reúne varias cabañas: el nombre dice a cuál corresponde la foto. */
-const photosFor2 = [
-  cabinPhoto(
-    'Dormitorio · Bahama',
-    'bahama/dormitorio',
-    'Cama matrimonial bajo techo de madera, con pared de ladrillo',
-  ),
-  cabinPhoto(
-    'Comedor · Bahama',
-    'bahama/comedor',
-    'Mesa junto a la escalera de madera, con la cocina al lado',
-  ),
-  cabinPhoto('Cocina · Bahama', 'bahama/cocina', 'Cocina con horno, pava eléctrica y microondas'),
-  cabinPhoto('Placard · Bahama', 'bahama/dormitorio-placard', 'Dormitorio con placard de madera'),
-  cabinPhoto('Baño · Bahama', 'bahama/bano', 'Baño con lavatorio y espejo'),
-  cabinPhoto('Entrada · Bahama', 'bahama/entrada', 'Puerta de entrada con el cartel de Bahama'),
-]
+/**
+ * La web agrupa las cabañas por capacidad. Cada foto dice a cuál corresponde.
+ * Sin fotos por ahora: Bahia (2), Cozumel e Itaparica (4), Aruba, Buzios y Cancún (7).
+ */
+const bahama = photosOf(
+  'bahama',
+  [
+    ['Dormitorio', 'dormitorio', 'Cama matrimonial bajo techo de madera, con pared de ladrillo'],
+    ['Comedor', 'comedor', 'Mesa junto a la escalera de madera, con la cocina al lado'],
+    ['Cocina', 'cocina', 'Cocina con horno, pava eléctrica y microondas'],
+    ['Placard', 'dormitorio-placard', 'Dormitorio con placard de madera'],
+    ['Baño', 'bano', 'Baño con lavatorio y espejo'],
+    ['Entrada', 'entrada', 'Puerta de entrada con el cartel de Bahama'],
+  ],
+  'Bahama',
+)
 
-const photosFor4 = [
-  cabinPhoto(
-    'Comedor · Acapulco',
-    'acapulco/comedor',
-    'Comedor con techo de madera y dos camas individuales detrás',
-  ),
-  cabinPhoto('Dormitorio · Acapulco', 'acapulco/dormitorio', 'Cama matrimonial bajo techo de madera'),
-  cabinPhoto('Cocina · Acapulco', 'acapulco/cocina', 'Cocina con horno y microondas'),
-  cabinPhoto('Dormitorio · Hawai', 'hawai/dormitorio', 'Cama matrimonial, placard y ventilador'),
-  cabinPhoto('Camas individuales · Hawai', 'hawai/camas', 'Dos camas individuales vistas desde la escalera'),
-  cabinPhoto('Cocina · Hawai', 'hawai/cocina', 'Cocina con mesada, microondas y horno'),
-  cabinPhoto('Baño · Hawai', 'hawai/bano', 'Baño con ducha y lavatorio'),
-  cabinPhoto('Dormitorio · Ibiza', 'ibiza/dormitorio', 'Cama matrimonial bajo techo de madera'),
-  cabinPhoto('Camas individuales · Ibiza', 'ibiza/camas', 'Dos camas individuales en la planta baja'),
-  cabinPhoto('Comedor · Ibiza', 'ibiza/comedor', 'Mesa de madera junto a la ventana'),
-  cabinPhoto('Cocina · Ibiza', 'ibiza/cocina', 'Cocina con horno, pava eléctrica y microondas'),
-  cabinPhoto('Entrada · Acapulco', 'acapulco/entrada', 'Puerta de entrada con el cartel de Acapulco'),
-]
+const maui = photosOf(
+  'maui',
+  [
+    ['Dormitorio', 'dormitorio', 'Cama matrimonial en la planta alta, con pared de ladrillo'],
+    ['Planta baja', 'ambiente', 'Cama individual junto a la escalera de madera, con la cocina al lado'],
+    ['Cama individual', 'cama', 'Cama individual en la planta baja'],
+    ['Comedor', 'comedor', 'Mesa puesta para tres junto a la pared de ladrillo'],
+    ['Cocina', 'cocina', 'Cocina con horno y pava eléctrica'],
+    ['Baño', 'bano', 'Baño con ducha y lavatorio'],
+    ['Entrada', 'entrada', 'Puerta de entrada con el cartel de Maui'],
+  ],
+  'Maui',
+)
 
-const photosFor7 = [
-  cabinPhoto(
-    'Comedor · Vallarta',
-    'vallarta/living',
-    'Comedor amplio con barra, televisor y escalera de madera',
-  ),
-  cabinPhoto('Dormitorio · Vallarta', 'vallarta/dormitorio', 'Cama matrimonial bajo techo de madera'),
-  cabinPhoto('Planta alta · Vallarta', 'vallarta/camas-altas', 'Tres camas individuales en la planta alta'),
-  cabinPhoto('Planta baja · Vallarta', 'vallarta/camas-bajas', 'Dos camas individuales en la planta baja'),
-  cabinPhoto('Cocina · Vallarta', 'vallarta/cocina', 'Cocina con horno, microondas y barra'),
-  cabinPhoto('Baño · Vallarta', 'vallarta/bano', 'Baño con ducha y lavatorio'),
-  cabinPhoto('Entrada · Vallarta', 'vallarta/entrada', 'Puerta de entrada con el cartel de Vallarta'),
-]
+const acapulco = photosOf(
+  'acapulco',
+  [
+    ['Comedor', 'comedor', 'Comedor con techo de madera y dos camas individuales detrás'],
+    ['Dormitorio', 'dormitorio', 'Cama matrimonial bajo techo de madera'],
+    ['Cocina', 'cocina', 'Cocina con horno y microondas'],
+    ['Entrada', 'entrada', 'Puerta de entrada con el cartel de Acapulco'],
+  ],
+  'Acapulco',
+)
 
-const photosJamaica = [
-  cabinPhoto('Frente', 'jamaica/frente', 'Frente de ladrillo de Casa Jamaica, con jardín y sauce'),
-  cabinPhoto('Mesa afuera', 'jamaica/mesa', 'Mesa y sillas junto a la entrada'),
-  cabinPhoto('Horno de barro', 'jamaica/horno', 'Horno de barro en el jardín'),
-  cabinPhoto('Comedor', 'jamaica/comedor', 'Comedor con mesa de madera y paredes de ladrillo'),
-  cabinPhoto('Cocina', 'jamaica/cocina', 'Cocina con alacenas de madera, horno y microondas'),
-  cabinPhoto('Dormitorio', 'jamaica/dormitorio', 'Dormitorio con cama matrimonial'),
-  cabinPhoto('Camas individuales', 'jamaica/camas', 'Cama marinera y cama individual'),
-  cabinPhoto('Baño', 'jamaica/bano', 'Baño con ducha y lavatorio'),
-]
+const hawai = photosOf(
+  'hawai',
+  [
+    ['Dormitorio', 'dormitorio', 'Cama matrimonial, placard y ventilador'],
+    ['Camas individuales', 'camas', 'Dos camas individuales vistas desde la escalera'],
+    ['Cocina', 'cocina', 'Cocina con mesada, microondas y horno'],
+    ['Baño', 'bano', 'Baño con ducha y lavatorio'],
+  ],
+  'Hawai',
+)
+
+const ibiza = photosOf(
+  'ibiza',
+  [
+    ['Dormitorio', 'dormitorio', 'Cama matrimonial bajo techo de madera'],
+    ['Camas individuales', 'camas', 'Dos camas individuales en la planta baja'],
+    ['Comedor', 'comedor', 'Mesa de madera junto a la ventana'],
+    ['Cocina', 'cocina', 'Cocina con horno, pava eléctrica y microondas'],
+  ],
+  'Ibiza',
+)
+
+const ipanema = photosOf(
+  'ipanema',
+  [
+    ['Comedor', 'comedor', 'Mesa bajo la escalera de madera y dos camas individuales'],
+    ['Dormitorio', 'dormitorio', 'Cama matrimonial con pared de ladrillo'],
+    ['Camas individuales', 'camas', 'Dos camas individuales vistas desde arriba'],
+    ['Cocina', 'cocina', 'Cocina y mesa en un mismo ambiente'],
+  ],
+  'Ipanema',
+)
+
+const maceio = photosOf(
+  'maceio',
+  [
+    ['Comedor', 'comedor', 'Mesa con el desayuno servido, junto a la pared de ladrillo'],
+    ['Dormitorio', 'dormitorio', 'Cama matrimonial en la planta alta'],
+    ['Camas individuales', 'camas', 'Dos camas individuales vistas desde arriba'],
+    ['Cocina', 'cocina', 'Mesa de madera junto a la cocina'],
+    ['Entrada', 'entrada', 'Puerta de entrada de Maceio, con ventana y enredadera'],
+  ],
+  'Maceio',
+)
+
+const vallarta = photosOf(
+  'vallarta',
+  [
+    ['Comedor', 'living', 'Comedor amplio con barra, televisor y escalera de madera'],
+    ['Dormitorio', 'dormitorio', 'Cama matrimonial bajo techo de madera'],
+    ['Planta alta', 'camas-altas', 'Tres camas individuales en la planta alta'],
+    ['Planta baja', 'camas-bajas', 'Dos camas individuales en la planta baja'],
+    ['Cocina', 'cocina', 'Cocina con horno, microondas y barra'],
+    ['Baño', 'bano', 'Baño con ducha y lavatorio'],
+    ['Entrada', 'entrada', 'Puerta de entrada con el cartel de Vallarta'],
+  ],
+  'Vallarta',
+)
+
+const jamaica = photosOf('jamaica', [
+  ['Frente', 'frente', 'Frente de ladrillo de Casa Jamaica, con jardín y sauce'],
+  ['Mesa afuera', 'mesa', 'Mesa y sillas junto a la entrada'],
+  ['Horno de barro', 'horno', 'Horno de barro en el jardín'],
+  ['Comedor', 'comedor', 'Comedor con mesa de madera y paredes de ladrillo'],
+  ['Cocina', 'cocina', 'Cocina con alacenas de madera, horno y microondas'],
+  ['Dormitorio', 'dormitorio', 'Dormitorio con cama matrimonial'],
+  ['Camas individuales', 'camas', 'Cama marinera y cama individual'],
+  ['Baño', 'bano', 'Baño con ducha y lavatorio'],
+])
 
 /** 14 cabañas + Casa Jamaica. */
 export const TOTAL_UNITS = 15
@@ -81,7 +139,7 @@ export const cabins: Cabin[] = [
     beds: { double: 1, single: 0 },
     bathrooms: 1,
     summary: 'Dúplex con cocina equipada, comedor y dormitorio matrimonial en planta alta.',
-    photos: photosFor2,
+    photos: bahama,
   },
   {
     slug: 'para-3',
@@ -93,8 +151,7 @@ export const cabins: Cabin[] = [
     beds: { double: 1, single: 1 },
     bathrooms: 1,
     summary: 'Dúplex con una cama individual en planta baja y dormitorio matrimonial en planta alta.',
-    // Falta el material de Maui, la única para 3.
-    photos: [],
+    photos: maui,
   },
   {
     slug: 'para-4',
@@ -106,7 +163,7 @@ export const cabins: Cabin[] = [
     beds: { double: 1, single: 2 },
     bathrooms: 1,
     summary: 'Dúplex con dos camas individuales en planta baja y dormitorio matrimonial en planta alta.',
-    photos: photosFor4,
+    photos: [...acapulco, ...hawai, ...ibiza, ...ipanema, ...maceio],
   },
   {
     slug: 'para-6-7',
@@ -118,7 +175,7 @@ export const cabins: Cabin[] = [
     beds: { double: 1, single: 5 },
     bathrooms: 1,
     summary: 'La más amplia del complejo: dúplex con dos dormitorios en planta alta.',
-    photos: photosFor7,
+    photos: vallarta,
   },
   {
     slug: 'casa-jamaica',
@@ -129,6 +186,6 @@ export const cabins: Cabin[] = [
     beds: { double: 1, single: 3 },
     bathrooms: 1,
     summary: 'Casa individual del complejo, con acceso a la pileta y a todas las instalaciones.',
-    photos: photosJamaica,
+    photos: jamaica,
   },
 ]
