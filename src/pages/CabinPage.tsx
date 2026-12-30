@@ -45,7 +45,7 @@ function CabinDetail({ cabin }: { cabin: Cabin }) {
             {facts.map(([label, value]) => (
               <div key={label} className="flex justify-between gap-6 border-b border-caramel/60 py-4">
                 <dt>{label}</dt>
-                <dd className="text-right text-ink">{value}</dd>
+                <dd className="text-right text-espresso">{value}</dd>
               </div>
             ))}
           </Reveal>

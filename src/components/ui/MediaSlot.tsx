@@ -3,10 +3,10 @@ import { cn } from '@/lib/cn'
 import type { Media } from '@/types'
 
 const tones = {
-  peach: 'bg-peach',
+  sand: 'bg-sand',
   caramel: 'bg-caramel',
-  aqua: 'bg-aqua-light',
-  beige: 'bg-beige',
+  honey: 'bg-honey',
+  brown: 'bg-brown',
 }
 
 export type MediaTone = keyof typeof tones
@@ -50,7 +50,7 @@ function AmbientVideo({ media, className }: { media: Media; className: string })
 
 /** Foto o video del sitio. Mientras no tenga contenido, ocupa su lugar con un color liso. */
 export function MediaSlot({
-  tone = 'peach',
+  tone = 'sand',
   media,
   fit = 'cover',
   sizes = '100vw',

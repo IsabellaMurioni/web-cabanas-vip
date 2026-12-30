@@ -6,23 +6,20 @@
 @import 'lenis/dist/lenis.css';
 
 @theme {
-  /* Paleta: blanco (de Tailwind), durazno y caramelo; celeste para acentos */
-  --color-peach: #fadab0;
-  --color-caramel: #c5955d;
-  --color-aqua: #b4eff1;
-
-  /* Tonos de la misma gama */
-  --color-peach-light: #fff4e5;
-  --color-aqua-light: #eefbfb;
-  --color-beige: #f8e6c9;
-  --color-coral: #f2ae76;
-  --color-toffee: #a66c33;
-
-  --color-ink: #4a403a; /* Textos */
-  --color-shade: #2a2420; /* Sombra sobre las fotos, para leer el texto */
+  /* Paleta: blanco (de Tailwind) de base y marrón de ancla.
+     El orden va de claro a oscuro. */
+  --color-ivory: #f8f4ee; /* Fondo alternado */
+  --color-sand: #e9ddcd; /* Superficies y espera de las fotos */
+  --color-honey: #e6c79f; /* Acento sobre marrón */
+  --color-caramel: #c5955d; /* Líneas; nunca texto sobre claro */
+  --color-clay: #96603a; /* Títulos manuscritos y acento sobre claro */
+  --color-brown: #5e3f2d; /* Botones */
+  --color-espresso: #35241b; /* Barra, pie de página y textos */
+  --color-shade: #1f1510; /* Sombra sobre las fotos, para leer el texto */
 
   /* Solo para el mapa */
-  --color-leaf: #dcebc4;
+  --color-sea: #cfe3e2;
+  --color-leaf: #dde4cd;
 
   /* Tipografías */
   --font-serif: 'Newsreader Variable', Georgia, serif;
@@ -46,14 +43,12 @@
   --spacing-section: clamp(5rem, 3.4rem + 6.6vw, 10rem);
   --spacing-header: 5.25rem;
 
-  --text-shadow-soft: 0 1px 3px rgb(166 108 51 / 0.6);
-
   --ease-soft: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @layer base {
   body {
-    @apply bg-white font-sans text-body text-ink antialiased;
+    @apply bg-white font-sans text-body text-espresso antialiased;
   }
 
   h1,

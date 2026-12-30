@@ -2,8 +2,9 @@ import type { ReactNode } from 'react'
 import { cn } from '@/lib/cn'
 
 const tones = {
-  white: 'bg-white text-ink',
-  beige: 'bg-beige text-ink',
+  white: 'bg-white text-espresso',
+  ivory: 'bg-ivory text-espresso',
+  dark: 'bg-espresso text-white',
 }
 
 interface SectionProps {

@@ -32,8 +32,8 @@ export default function BookingPage() {
           <Reveal as="dl">
             {bookingPolicies.map(({ icon: Icon, title, text }) => (
               <div key={title} className="border-t border-caramel/60 py-5">
-                <dt className="flex items-center gap-3 text-ink">
-                  <Icon aria-hidden className="size-[1.125rem] shrink-0 text-toffee" strokeWidth={1.5} />
+                <dt className="flex items-center gap-3 text-espresso">
+                  <Icon aria-hidden className="size-[1.125rem] shrink-0 text-clay" strokeWidth={1.5} />
                   {title}
                 </dt>
                 <dd className="mt-1">{text}</dd>

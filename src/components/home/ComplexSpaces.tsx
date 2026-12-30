@@ -27,40 +27,42 @@ export function ComplexSpaces() {
   const mediaRef = useAnimation<HTMLDivElement>(growMedia)
 
   return (
-    <section className="pb-section">
+    <section>
       <div ref={mediaRef} className="h-svh">
         <MediaSlot media={media.complejo} className="h-full" />
       </div>
 
-      <div className="mx-auto max-w-[106rem] px-gutter">
-        <div className="mt-12 flex flex-col gap-8 lg:mt-20 lg:flex-row lg:items-end lg:justify-between">
-          <Heading eyebrow="Para compartir">
-            Un lugar para <em>quedarse</em>
-          </Heading>
-          <Reveal className="self-start lg:self-auto">
-            <ButtonLink to="/servicios" variant="outline" arrow>
-              Ver los servicios
-            </ButtonLink>
-          </Reveal>
-        </div>
+      <div className="bg-ivory pt-12 pb-section lg:pt-20">
+        <div className="mx-auto max-w-[106rem] px-gutter">
+          <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+            <Heading eyebrow="Para compartir">
+              Un lugar para <em>quedarse</em>
+            </Heading>
+            <Reveal className="self-start lg:self-auto">
+              <ButtonLink to="/servicios" variant="outline" arrow>
+                Ver los servicios
+              </ButtonLink>
+            </Reveal>
+          </div>
 
-        <div className="mt-16 grid gap-20 lg:mt-28 lg:gap-32">
-          {spaces.map(({ id, title, text, tone, media }, index) => {
-            const mirrored = index % 2 === 1
-            return (
-              <article key={id} className="grid items-center gap-8 lg:grid-cols-12 lg:gap-x-10">
-                <Reveal className={cn('lg:col-span-7', mirrored && 'lg:order-2 lg:col-start-6')}>
-                  <MediaSlot tone={tone} media={media} className="aspect-[4/3]" />
-                </Reveal>
-                <div className={cn('lg:col-span-4', mirrored ? 'lg:col-start-1' : 'lg:col-start-9')}>
-                  <HandTitle>{title}</HandTitle>
-                  <Reveal className="mt-5 max-w-sm lg:mt-7">
-                    <p className="text-lg lg:text-xl">{text}</p>
+          <div className="mt-16 grid gap-20 lg:mt-28 lg:gap-32">
+            {spaces.map(({ id, title, text, tone, media }, index) => {
+              const mirrored = index % 2 === 1
+              return (
+                <article key={id} className="grid items-center gap-8 lg:grid-cols-12 lg:gap-x-10">
+                  <Reveal className={cn('lg:col-span-7', mirrored && 'lg:order-2 lg:col-start-6')}>
+                    <MediaSlot tone={tone} media={media} className="aspect-[4/3]" />
                   </Reveal>
-                </div>
-              </article>
-            )
-          })}
+                  <div className={cn('lg:col-span-4', mirrored ? 'lg:col-start-1' : 'lg:col-start-9')}>
+                    <HandTitle>{title}</HandTitle>
+                    <Reveal className="mt-5 max-w-sm lg:mt-7">
+                      <p className="text-lg lg:text-xl">{text}</p>
+                    </Reveal>
+                  </div>
+                </article>
+              )
+            })}
+          </div>
         </div>
       </div>
     </section>

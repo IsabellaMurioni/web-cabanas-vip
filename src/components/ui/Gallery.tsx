@@ -5,7 +5,7 @@ import { IconButton } from './IconButton'
 import { MediaSlot, type MediaTone } from './MediaSlot'
 import { PhotoViewer } from './PhotoViewer'
 
-const tones: MediaTone[] = ['peach', 'aqua', 'caramel', 'beige']
+const tones: MediaTone[] = ['sand', 'honey', 'caramel', 'brown']
 const toneFor = (index: number) => tones[index % tones.length]
 
 /** Fotos grandes que se deslizan de costado. Al tocar una, se ve entera en pantalla completa. */

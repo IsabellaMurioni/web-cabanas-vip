@@ -13,7 +13,7 @@ export function WayToTheSea() {
 
       <RouteMap className="mt-4 h-[27rem] sm:h-[45rem] lg:h-[min(60rem,90svh,62vw)]">
         <div className="px-gutter pt-10 pb-section text-center lg:absolute lg:bottom-14 lg:left-[clamp(3rem,5.5vw,7rem)] lg:p-0 lg:text-left">
-          <p className="flex items-baseline justify-center gap-3 font-serif font-light text-toffee lg:justify-start">
+          <p className="flex items-baseline justify-center gap-3 font-serif font-light text-clay lg:justify-start">
             <span
               data-counter
               className="min-w-[1.05em] text-right text-[6rem] leading-[0.8] tracking-[-0.04em] tabular-nums lg:text-left lg:text-[8rem]"
@@ -23,7 +23,7 @@ export function WayToTheSea() {
             <span className="font-hand text-3xl lg:text-4xl">cuadras</span>
           </p>
           <p className="mt-6">1,2 km, unos 15 minutos a pie</p>
-          <ButtonLink to={site.mapsUrl} variant="outline" arrow className="mt-6 bg-white">
+          <ButtonLink to={site.mapsUrl} variant="outline" arrow className="mt-6">
             Abrir en Google Maps
           </ButtonLink>
         </div>

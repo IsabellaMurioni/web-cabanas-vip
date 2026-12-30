@@ -1,5 +1,5 @@
-import { ArrowRight } from 'lucide-react'
-import { Link, useLocation } from 'react-router'
+import { useLocation } from 'react-router'
+import { ButtonLink } from '@/components/ui/Button'
 
 /** Acceso fijo a la reserva en celular y tablet. */
 export function BookingBar() {
@@ -7,12 +7,10 @@ export function BookingBar() {
   if (pathname.startsWith('/reserva')) return null
 
   return (
-    <Link
-      to="/reserva"
-      className="fixed inset-x-0 bottom-0 z-30 flex items-center justify-center gap-3 bg-coral pt-4 pb-[max(1rem,env(safe-area-inset-bottom))] font-bold text-white text-shadow-soft lg:hidden"
-    >
-      Reservar
-      <ArrowRight aria-hidden className="size-4" strokeWidth={2.5} />
-    </Link>
+    <div className="fixed inset-x-0 bottom-0 z-30 border-t border-sand bg-white px-gutter pt-2.5 pb-[max(0.625rem,env(safe-area-inset-bottom))] lg:hidden">
+      <ButtonLink to="/reserva" arrow className="w-full">
+        Reservar
+      </ButtonLink>
+    </div>
   )
 }
