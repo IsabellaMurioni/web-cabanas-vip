@@ -18,7 +18,7 @@ function find(files: Record<string, string>, path: string) {
 }
 
 /** Cada foto está en tres anchos y el navegador baja el que necesita: `carpeta/nombre-800.webp`. */
-function photo(name: string, alt: string, position?: string): Media {
+export function photo(name: string, alt: string, position?: string): Media {
   const url = (width: number) => find(photoFiles, `../assets/fotos/${name}-${width}.webp`)
   return {
     src: url(1600),

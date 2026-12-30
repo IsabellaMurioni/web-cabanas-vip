@@ -31,7 +31,7 @@ function CabinDetail({ cabin }: { cabin: Cabin }) {
         size="full"
         eyebrow={cabin.kind === 'casa' ? 'Casa individual' : 'Cabaña'}
         title={cabin.name}
-        media={media.jardin}
+        media={cabin.photos[0]?.media ?? media.jardin}
       />
       <Section>
         <div className="grid gap-12 lg:grid-cols-2">
@@ -53,7 +53,7 @@ function CabinDetail({ cabin }: { cabin: Cabin }) {
           </Reveal>
         </div>
       </Section>
-      <Gallery key={cabin.slug} photos={cabin.photos} />
+      {cabin.photos.length > 0 && <Gallery key={cabin.slug} photos={cabin.photos} />}
     </>
   )
 }
