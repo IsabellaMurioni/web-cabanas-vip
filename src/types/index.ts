@@ -13,8 +13,6 @@ export interface Media {
 /** Sin `media` se muestra un color liso en su lugar. */
 export interface Photo {
   label: string
-  /** Cabaña a la que corresponde, cuando un tipo reúne varias. */
-  unit?: string
   media?: Media
 }
 

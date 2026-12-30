@@ -8,13 +8,11 @@ import { PhotoViewer } from './PhotoViewer'
 const tones: MediaTone[] = ['sand', 'mist', 'cream']
 const toneFor = (index: number) => tones[index % tones.length]
 
-/** Fotos grandes que se deslizan de costado. Si son de varias cabañas, los nombres llevan a cada una. Al tocar una, se ve entera en pantalla completa. */
+/** Fotos grandes que se deslizan de costado. Al tocar una, se ve entera en pantalla completa. */
 export function Gallery({ photos }: { photos: Photo[] }) {
   const track = useRef<HTMLUListElement>(null)
   const [current, setCurrent] = useState(0)
   const [viewing, setViewing] = useState<number | null>(null)
-
-  const units = [...new Set(photos.flatMap(({ unit }) => unit ?? []))]
 
   const goTo = useCallback((index: number, behavior: ScrollBehavior = 'smooth') => {
     const list = track.current
@@ -41,33 +39,13 @@ export function Gallery({ photos }: { photos: Photo[] }) {
 
   return (
     <section aria-label="Fotos" className="overflow-hidden pb-section [--slide:min(86vw,117svh)]">
-      {units.length > 1 && (
-        <div
-          role="group"
-          aria-label="Ir a las fotos de"
-          className="mx-auto mb-6 flex w-(--slide) flex-wrap gap-x-7 gap-y-1"
-        >
-          {units.map((unit) => (
-            <button
-              key={unit}
-              type="button"
-              aria-pressed={photos[current]?.unit === unit}
-              onClick={() => goTo(photos.findIndex((photo) => photo.unit === unit))}
-              className="min-h-11 border-b-2 border-transparent text-lg transition-colors duration-300 hover:border-caramel aria-pressed:border-bark aria-pressed:font-medium"
-            >
-              {unit}
-            </button>
-          ))}
-        </div>
-      )}
-
       <ul
         ref={track}
         onScroll={updateCurrent}
         className="relative flex snap-x snap-mandatory gap-3 overflow-x-auto px-[calc((100%-var(--slide))/2)] [scrollbar-width:none] sm:gap-5"
       >
         {photos.map((photo, index) => (
-          <li key={photo.label} className="w-(--slide) shrink-0 snap-center">
+          <li key={photo.media?.src ?? photo.label} className="w-(--slide) shrink-0 snap-center">
             <button
               type="button"
               aria-label={`Ampliar foto: ${photo.label}`}

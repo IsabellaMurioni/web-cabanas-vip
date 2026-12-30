@@ -2,123 +2,82 @@ import { photo } from './media'
 import type { Cabin, Photo } from '@/types'
 
 /** Fotos de una cabaña: título, archivo y descripción. */
-function photosOf(
-  folder: string,
-  list: [label: string, file: string, alt: string][],
-  unit?: string,
-): Photo[] {
-  return list.map(([label, file, alt]) => ({
-    label: unit ? `${label} · ${unit}` : label,
-    unit,
-    media: photo(`cabanas/${folder}/${file}`, alt),
-  }))
+function photosOf(folder: string, list: [label: string, file: string, alt: string][]): Photo[] {
+  return list.map(([label, file, alt]) => ({ label, media: photo(`cabanas/${folder}/${file}`, alt) }))
 }
 
 /**
- * La web agrupa las cabañas por capacidad. Cada foto dice a cuál corresponde.
- * Sin fotos por ahora: Bahia (2), Cozumel e Itaparica (4), Aruba, Buzios y Cancún (7).
+ * La web agrupa las cabañas por capacidad y no muestra sus nombres: solo ordenan los archivos.
+ * Sin fotos: Bahia (2), Cozumel e Itaparica (4), Aruba, Buzios y Cancún (7).
  */
-const bahama = photosOf(
-  'bahama',
-  [
-    ['Dormitorio', 'dormitorio', 'Cama matrimonial bajo techo de madera, con pared de ladrillo'],
-    ['Comedor', 'comedor', 'Mesa junto a la escalera de madera, con la cocina al lado'],
-    ['Cocina', 'cocina', 'Cocina con horno, pava eléctrica y microondas'],
-    ['Placard', 'dormitorio-placard', 'Dormitorio con placard de madera'],
-    ['Baño', 'bano', 'Baño con lavatorio y espejo'],
-    ['Entrada', 'entrada', 'Puerta de entrada con el cartel de Bahama'],
-  ],
-  'Bahama',
-)
+const bahama = photosOf('bahama', [
+  ['Dormitorio', 'dormitorio', 'Cama matrimonial bajo techo de madera, con pared de ladrillo'],
+  ['Comedor', 'comedor', 'Mesa junto a la escalera de madera, con la cocina al lado'],
+  ['Cocina', 'cocina', 'Cocina con horno, pava eléctrica y microondas'],
+  ['Placard', 'dormitorio-placard', 'Dormitorio con placard de madera'],
+  ['Baño', 'bano', 'Baño con lavatorio y espejo'],
+  ['Entrada', 'entrada', 'Puerta de entrada de la cabaña'],
+])
 
-const maui = photosOf(
-  'maui',
-  [
-    ['Dormitorio', 'dormitorio', 'Cama matrimonial en la planta alta, con pared de ladrillo'],
-    ['Planta baja', 'ambiente', 'Cama individual junto a la escalera de madera, con la cocina al lado'],
-    ['Cama individual', 'cama', 'Cama individual en la planta baja'],
-    ['Comedor', 'comedor', 'Mesa puesta para tres junto a la pared de ladrillo'],
-    ['Cocina', 'cocina', 'Cocina con horno y pava eléctrica'],
-    ['Baño', 'bano', 'Baño con ducha y lavatorio'],
-    ['Entrada', 'entrada', 'Puerta de entrada con el cartel de Maui'],
-  ],
-  'Maui',
-)
+const maui = photosOf('maui', [
+  ['Dormitorio', 'dormitorio', 'Cama matrimonial en la planta alta, con pared de ladrillo'],
+  ['Planta baja', 'ambiente', 'Cama individual junto a la escalera de madera, con la cocina al lado'],
+  ['Cama individual', 'cama', 'Cama individual en la planta baja'],
+  ['Comedor', 'comedor', 'Mesa puesta para tres junto a la pared de ladrillo'],
+  ['Cocina', 'cocina', 'Cocina con horno y pava eléctrica'],
+  ['Baño', 'bano', 'Baño con ducha y lavatorio'],
+  ['Entrada', 'entrada', 'Puerta de entrada de la cabaña'],
+])
 
-const acapulco = photosOf(
-  'acapulco',
-  [
-    ['Comedor', 'comedor', 'Comedor con techo de madera y dos camas individuales detrás'],
-    ['Dormitorio', 'dormitorio', 'Cama matrimonial bajo techo de madera'],
-    ['Cocina', 'cocina', 'Cocina con horno y microondas'],
-    ['Entrada', 'entrada', 'Puerta de entrada con el cartel de Acapulco'],
-  ],
-  'Acapulco',
-)
+const acapulco = photosOf('acapulco', [
+  ['Comedor', 'comedor', 'Comedor con techo de madera y dos camas individuales detrás'],
+  ['Dormitorio', 'dormitorio', 'Cama matrimonial bajo techo de madera'],
+  ['Cocina', 'cocina', 'Cocina con horno y microondas'],
+  ['Entrada', 'entrada', 'Puerta de entrada de la cabaña'],
+])
 
-const hawai = photosOf(
-  'hawai',
-  [
-    ['Dormitorio', 'dormitorio', 'Cama matrimonial, placard y ventilador'],
-    ['Camas individuales', 'camas', 'Dos camas individuales vistas desde la escalera'],
-    ['Cocina', 'cocina', 'Cocina con mesada, microondas y horno'],
-    ['Baño', 'bano', 'Baño con ducha y lavatorio'],
-  ],
-  'Hawai',
-)
+const hawai = photosOf('hawai', [
+  ['Dormitorio', 'dormitorio', 'Cama matrimonial, placard y ventilador'],
+  ['Camas individuales', 'camas', 'Dos camas individuales vistas desde la escalera'],
+  ['Cocina', 'cocina', 'Cocina con mesada, microondas y horno'],
+  ['Baño', 'bano', 'Baño con ducha y lavatorio'],
+])
 
-const ibiza = photosOf(
-  'ibiza',
-  [
-    ['Dormitorio', 'dormitorio', 'Cama matrimonial bajo techo de madera'],
-    ['Camas individuales', 'camas', 'Dos camas individuales en la planta baja'],
-    ['Comedor', 'comedor', 'Mesa de madera junto a la ventana'],
-    ['Cocina', 'cocina', 'Cocina con horno, pava eléctrica y microondas'],
-  ],
-  'Ibiza',
-)
+const ibiza = photosOf('ibiza', [
+  ['Dormitorio', 'dormitorio', 'Cama matrimonial bajo techo de madera'],
+  ['Camas individuales', 'camas', 'Dos camas individuales en la planta baja'],
+  ['Comedor', 'comedor', 'Mesa de madera junto a la ventana'],
+  ['Cocina', 'cocina', 'Cocina con horno, pava eléctrica y microondas'],
+])
 
-const ipanema = photosOf(
-  'ipanema',
-  [
-    ['Comedor', 'comedor', 'Mesa bajo la escalera de madera y dos camas individuales'],
-    ['Dormitorio', 'dormitorio', 'Cama matrimonial con pared de ladrillo'],
-    ['Camas individuales', 'camas', 'Dos camas individuales vistas desde arriba'],
-    ['Cocina', 'cocina', 'Cocina y mesa en un mismo ambiente'],
-  ],
-  'Ipanema',
-)
+const ipanema = photosOf('ipanema', [
+  ['Comedor', 'comedor', 'Mesa bajo la escalera de madera y dos camas individuales'],
+  ['Dormitorio', 'dormitorio', 'Cama matrimonial con pared de ladrillo'],
+  ['Camas individuales', 'camas', 'Dos camas individuales vistas desde arriba'],
+  ['Cocina', 'cocina', 'Cocina y mesa en un mismo ambiente'],
+])
 
-const maceio = photosOf(
-  'maceio',
-  [
-    ['Comedor', 'comedor', 'Mesa con el desayuno servido, junto a la pared de ladrillo'],
-    ['Dormitorio', 'dormitorio', 'Cama matrimonial en la planta alta'],
-    ['Camas individuales', 'camas', 'Dos camas individuales vistas desde arriba'],
-    ['Cocina', 'cocina', 'Mesa de madera junto a la cocina'],
-    ['Entrada', 'entrada', 'Puerta de entrada de Maceio, con ventana y enredadera'],
-  ],
-  'Maceio',
-)
+const maceio = photosOf('maceio', [
+  ['Comedor', 'comedor', 'Mesa con el desayuno servido, junto a la pared de ladrillo'],
+  ['Dormitorio', 'dormitorio', 'Cama matrimonial en la planta alta'],
+  ['Camas individuales', 'camas', 'Dos camas individuales vistas desde arriba'],
+  ['Cocina', 'cocina', 'Mesa de madera junto a la cocina'],
+  ['Entrada', 'entrada', 'Puerta de entrada, con ventana y enredadera'],
+])
 
-const vallarta = photosOf(
-  'vallarta',
-  [
-    ['Comedor', 'living', 'Comedor amplio con barra, televisor y escalera de madera'],
-    ['Dormitorio', 'dormitorio', 'Cama matrimonial bajo techo de madera'],
-    ['Planta alta', 'camas-altas', 'Tres camas individuales en la planta alta'],
-    ['Planta baja', 'camas-bajas', 'Dos camas individuales en la planta baja'],
-    ['Cocina', 'cocina', 'Cocina con horno, microondas y barra'],
-    ['Baño', 'bano', 'Baño con ducha y lavatorio'],
-    ['Entrada', 'entrada', 'Puerta de entrada con el cartel de Vallarta'],
-  ],
-  'Vallarta',
-)
+const vallarta = photosOf('vallarta', [
+  ['Comedor', 'living', 'Comedor amplio con barra, televisor y escalera de madera'],
+  ['Dormitorio', 'dormitorio', 'Cama matrimonial bajo techo de madera'],
+  ['Planta alta', 'camas-altas', 'Tres camas individuales en la planta alta'],
+  ['Planta baja', 'camas-bajas', 'Dos camas individuales en la planta baja'],
+  ['Cocina', 'cocina', 'Cocina con horno, microondas y barra'],
+  ['Baño', 'bano', 'Baño con ducha y lavatorio'],
+  ['Entrada', 'entrada', 'Puerta de entrada de la cabaña'],
+])
 
 const jamaica = photosOf('jamaica', [
   ['Frente', 'frente', 'Frente de ladrillo de Casa Jamaica, con jardín y sauce'],
   ['Mesa afuera', 'mesa', 'Mesa y sillas junto a la entrada'],
-  ['Horno de barro', 'horno', 'Horno de barro en el jardín'],
   ['Comedor', 'comedor', 'Comedor con mesa de madera y paredes de ladrillo'],
   ['Cocina', 'cocina', 'Cocina con alacenas de madera, horno y microondas'],
   ['Dormitorio', 'dormitorio', 'Dormitorio con cama matrimonial'],
