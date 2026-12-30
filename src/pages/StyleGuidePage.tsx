@@ -1,9 +1,11 @@
+import { useState } from 'react'
 import { PageHero } from '@/components/layout/PageHero'
 import { Button } from '@/components/ui/Button'
 import { CabinCard } from '@/components/ui/CabinCard'
-import { SelectField, TextAreaField, TextField } from '@/components/ui/Field'
+import { TextAreaField, TextField } from '@/components/ui/Field'
 import { Heading } from '@/components/ui/Heading'
 import { Section } from '@/components/ui/Section'
+import { SelectField } from '@/components/ui/SelectField'
 import { cabins } from '@/data/cabins'
 import { usePageMeta } from '@/hooks/usePageMeta'
 
@@ -21,6 +23,7 @@ const colors = [
 
 export default function StyleGuidePage() {
   usePageMeta('Guía de estilos')
+  const [guests, setGuests] = useState('')
 
   return (
     <>
@@ -96,16 +99,17 @@ export default function StyleGuidePage() {
           onSubmit={(event) => event.preventDefault()}
         >
           <TextField label="Nombre" name="nombre" autoComplete="name" required />
-          <SelectField label="Personas" name="personas" required defaultValue="">
-            <option value="" disabled>
-              Elegí una cantidad
-            </option>
-            {[1, 2, 3, 4, 5, 6, 7].map((count) => (
-              <option key={count}>{count}</option>
-            ))}
-          </SelectField>
-          <TextField label="Ingreso" name="ingreso" type="date" required />
-          <TextField label="Salida" name="salida" type="date" required />
+          <SelectField
+            label="Personas"
+            value={guests}
+            onChange={setGuests}
+            options={['', '1', '2', '3', '4', '5', '6', '7'].map((count) => ({
+              value: count,
+              label: count || 'No lo sé todavía',
+            }))}
+          />
+          <TextField label="Ingreso" name="ingreso" type="date" />
+          <TextField label="Salida" name="salida" type="date" />
           <TextAreaField label="Mensaje" name="mensaje" className="sm:col-span-2" />
           <Button type="submit" className="justify-self-start">
             Enviar

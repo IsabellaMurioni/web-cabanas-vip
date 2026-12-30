@@ -2,15 +2,16 @@ import type { ComponentProps, ReactNode } from 'react'
 import { useId } from 'react'
 import { cn } from '@/lib/cn'
 
-const control =
+/** Aspecto común de los campos: solo la línea de abajo. */
+export const fieldControl =
   'w-full rounded-none border-0 border-b border-bark/50 bg-transparent py-3 text-body text-bark transition-colors placeholder:text-bark/70 hover:border-bark focus:border-earth focus:outline-none focus-visible:shadow-[0_1px_0_0_var(--color-earth)]'
 
-interface FieldProps {
+export interface FieldProps {
   label: string
   className?: string
 }
 
-function Wrapper({
+export function FieldWrapper({
   id,
   label,
   required,
@@ -31,25 +32,9 @@ function Wrapper({
 export function TextField({ label, className, ...props }: FieldProps & Omit<ComponentProps<'input'>, 'id'>) {
   const id = useId()
   return (
-    <Wrapper id={id} label={label} required={props.required} className={className}>
-      <input id={id} className={control} {...props} />
-    </Wrapper>
-  )
-}
-
-export function SelectField({
-  label,
-  className,
-  children,
-  ...props
-}: FieldProps & Omit<ComponentProps<'select'>, 'id'>) {
-  const id = useId()
-  return (
-    <Wrapper id={id} label={label} required={props.required} className={className}>
-      <select id={id} className={control} {...props}>
-        {children}
-      </select>
-    </Wrapper>
+    <FieldWrapper id={id} label={label} required={props.required} className={className}>
+      <input id={id} className={fieldControl} {...props} />
+    </FieldWrapper>
   )
 }
 
@@ -60,8 +45,8 @@ export function TextAreaField({
 }: FieldProps & Omit<ComponentProps<'textarea'>, 'id'>) {
   const id = useId()
   return (
-    <Wrapper id={id} label={label} required={props.required} className={className}>
-      <textarea id={id} rows={4} className={cn(control, 'resize-y')} {...props} />
-    </Wrapper>
+    <FieldWrapper id={id} label={label} required={props.required} className={className}>
+      <textarea id={id} rows={4} className={cn(fieldControl, 'resize-y')} {...props} />
+    </FieldWrapper>
   )
 }

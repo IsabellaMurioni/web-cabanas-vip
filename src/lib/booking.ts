@@ -1,3 +1,7 @@
+/** Lo que se muestra y se manda cuando un dato queda sin elegir. */
+export const UNDECIDED = 'No lo sé todavía'
+
+/** Solo el nombre es obligatorio: el resto puede venir vacío. */
 export interface BookingRequest {
   name: string
   guests: string
@@ -21,15 +25,15 @@ export function nextDay(value: string) {
   return toDateInput(date)
 }
 
-const readableDate = (value: string) => value.split('-').reverse().join('/')
+const readableDate = (value: string) => value.split('-').reverse().join('/') || UNDECIDED
 
 export function bookingMessage({ name, guests, cabin, checkIn, checkOut, notes }: BookingRequest) {
   const lines = [
     '¡Hola! Quiero consultar disponibilidad en Cabañas VIP.',
     '',
     `*Nombre:* ${name.trim()}`,
-    `*Personas:* ${guests}`,
-    `*Cabaña:* ${cabin}`,
+    `*Personas:* ${guests || UNDECIDED}`,
+    `*Cabaña:* ${cabin || UNDECIDED}`,
     `*Ingreso:* ${readableDate(checkIn)}`,
     `*Salida:* ${readableDate(checkOut)}`,
   ]

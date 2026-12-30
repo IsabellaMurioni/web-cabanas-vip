@@ -1,13 +1,14 @@
 import { useState, type FormEvent } from 'react'
 import { useSearchParams } from 'react-router'
 import { Button } from '@/components/ui/Button'
-import { SelectField, TextAreaField, TextField } from '@/components/ui/Field'
+import { TextAreaField, TextField } from '@/components/ui/Field'
+import { SelectField } from '@/components/ui/SelectField'
 import { cabins } from '@/data/cabins'
 import { whatsappUrl } from '@/data/site'
-import { bookingMessage, nextDay, toDateInput } from '@/lib/booking'
+import { UNDECIDED, bookingMessage, nextDay, toDateInput } from '@/lib/booking'
 
 const MAX_GUESTS = Math.max(...cabins.map(({ capacity }) => capacity.max))
-const ANY_CABIN = 'Todavía no sé, recomiéndenme'
+const undecided = { value: '', label: UNDECIDED }
 
 /** Arma la consulta y abre WhatsApp con el mensaje ya escrito. */
 export function BookingForm() {
@@ -41,7 +42,7 @@ export function BookingForm() {
       bookingMessage({
         name: String(data.get('nombre')),
         guests,
-        cabin: cabin?.name ?? ANY_CABIN,
+        cabin: cabin?.name ?? '',
         checkIn,
         checkOut,
         notes: String(data.get('mensaje')),
@@ -64,31 +65,29 @@ export function BookingForm() {
         required
         className="sm:col-span-2"
       />
-      <SelectField label="Cabaña" name="cabana" required value={slug} onChange={(event) => changeCabin(event.target.value)}>
-        <option value="" disabled>
-          Elegí una
-        </option>
-        {cabins.map(({ slug: value, name }) => (
-          <option key={value} value={value}>
-            {name}
-          </option>
-        ))}
-        <option value="cualquiera">Todavía no sé</option>
-      </SelectField>
-      <SelectField label="Personas" name="personas" required value={guests} onChange={(event) => setGuests(event.target.value)}>
-        <option value="" disabled>
-          ¿Cuántos son?
-        </option>
-        {Array.from({ length: maxGuests }, (_, index) => (
-          <option key={index + 1}>{index + 1}</option>
-        ))}
-      </SelectField>
+      <SelectField
+        label="Cabaña"
+        value={slug}
+        onChange={changeCabin}
+        options={[undecided, ...cabins.map((item) => ({ value: item.slug, label: item.name }))]}
+      />
+      <SelectField
+        label="Personas"
+        value={guests}
+        onChange={setGuests}
+        options={[
+          undecided,
+          ...Array.from({ length: maxGuests }, (_, index) => ({
+            value: String(index + 1),
+            label: index === 0 ? '1 persona' : `${index + 1} personas`,
+          })),
+        ]}
+      />
       <TextField
         label="Ingreso"
         name="ingreso"
         type="date"
         min={today}
-        required
         value={checkIn}
         onChange={(event) => changeCheckIn(event.target.value)}
       />
@@ -97,7 +96,6 @@ export function BookingForm() {
         name="salida"
         type="date"
         min={nextDay(checkIn || today)}
-        required
         value={checkOut}
         onChange={(event) => setCheckOut(event.target.value)}
       />
